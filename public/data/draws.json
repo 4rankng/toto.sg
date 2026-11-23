@@ -72134,7 +72134,80 @@
       42
     ],
     "additional": 34,
+    "prizes": {
+      "g1": {
+        "share": 1183486,
+        "winners": 1
+      },
+      "g2": {
+        "share": 249155,
+        "winners": 1
+      },
+      "g3": {
+        "share": 2115,
+        "winners": 81
+      },
+      "g4": {
+        "share": 412,
+        "winners": 227
+      },
+      "g5": {
+        "share": 50,
+        "winners": 5016
+      },
+      "g6": {
+        "share": 25,
+        "winners": 6049
+      },
+      "g7": {
+        "share": 10,
+        "winners": 94429
+      }
+    },
     "date": "2026-11-19",
     "draw": 4236
+  },
+  {
+    "numbers": [
+      25,
+      27,
+      37,
+      43,
+      47,
+      49
+    ],
+    "additional": 17,
+    "prizes": {
+      "g1": {
+        "share": 1215505,
+        "winners": null
+      },
+      "g2": {
+        "share": 85299,
+        "winners": 3
+      },
+      "g3": {
+        "share": 1852,
+        "winners": 95
+      },
+      "g4": {
+        "share": 321,
+        "winners": 299
+      },
+      "g5": {
+        "share": 50,
+        "winners": 4311
+      },
+      "g6": {
+        "share": 25,
+        "winners": 7176
+      },
+      "g7": {
+        "share": 10,
+        "winners": 79493
+      }
+    },
+    "date": "2026-11-23",
+    "draw": 4237
   }
 ]
