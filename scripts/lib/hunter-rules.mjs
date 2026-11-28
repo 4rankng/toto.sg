@@ -301,29 +301,31 @@ const FULL_BOARD = new Set(
     [...BOARD_HUNTERS, ...CROWN_KINGS, ...NOROLL_CROWNS, ...SOVEREIGNS, ...TEMPOS, ...NOROLL_TEMPOS].map(([id]) => id),
 );
 
+/**
+ * Owner rule (2026-11-26, re-confirmed): "ensure all strategy must use
+ * historical data to generate new sequence" / "clean up all history free
+ * stream strategy". Every league row must derive its pick from draw
+ * history. The 9 celestials (No-Repeat Dial) qualify: they block the
+ * previous draw's seven balls. The full-board dials, crowns, sovereigns,
+ * tempos and no-roll variants are seeded random spins with zero history
+ * input — removed from the league. Code kept for reference.
+ */
 export const HUNTER_STRATEGIES = [
     ...CELESTIALS.map(([id, , v]) => [id, dialName(false, v), CELESTIAL_FAMILY, dialText(false, v)]),
-    ...BOARD_HUNTERS.map(([id, , v]) => [id, dialName(true, v), BOARD_FAMILY, dialText(true, v)]),
-    ...CROWN_KINGS.map(([id, , v]) => [id, dialName(true, v), CROWN_FAMILY, dialText(true, v)]),
-    ...SOVEREIGNS.map(([id, , v]) => [id, dialName(true, v), SOVEREIGN_FAMILY, dialText(true, v)]),
-    ...TEMPOS.map(([id, , v]) => [id, dialName(true, v), TEMPO_FAMILY, dialText(true, v)]),
-    ...NOROLL_CROWNS.map(([id, , v]) => [id, dialName(true, v), CROWN_FAMILY, dialText(true, v)]),
-    ...NOROLL_TEMPOS.map(([id, , v]) => [id, dialName(true, v), TEMPO_FAMILY, dialText(true, v)]),
 ];
 
-// Manifest: 9 celestials + 13 hunters + 10 crowns + 4 sovereigns + 9 tempos = 45 rows.
-if (HUNTER_STRATEGIES.length !== 45 || new Set(HUNTER_STRATEGIES.map((s) => s[0])).size !== 45) {
+if (HUNTER_STRATEGIES.length !== 9 || new Set(HUNTER_STRATEGIES.map((s) => s[0])).size !== 9) {
     throw new Error(`fleet manifest drift: ${HUNTER_STRATEGIES.length} rows`);
 }
 
 export const HUNTER_RULES = Object.fromEntries(
-    [...CELESTIALS, ...BOARD_HUNTERS, ...CROWN_KINGS, ...NOROLL_CROWNS, ...SOVEREIGNS, ...TEMPOS, ...NOROLL_TEMPOS].map(
+    [...CELESTIALS].map(
         ([id, , v]) => [
             id,
             (prior) =>
                 fleetLine(v, prior.length, {
-                    fullBoard: FULL_BOARD.has(id),
-                    noRoll: NO_ROLL.has(id),
+                    fullBoard: false,
+                    noRoll: false,
                     lastDraw: prior.length ? prior[prior.length - 1] : null,
                 }),
         ],

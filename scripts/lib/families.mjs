@@ -23,7 +23,9 @@ import { SKIPGATE_FAMILY } from "./skipgate-rules.mjs";
 import { INSIGHT_FUSION_FAMILY } from "./insight-fusion-rules.mjs";
 import { CROSS_PANEL_FAMILY } from "./cross-panel-rules.mjs";
 import { FUSION_CONSENSUS_FAMILY } from "./insight-fusion-rules.mjs";
-import { STREAMPICK_FAMILY } from "./streampick-rules.mjs";
+// StreamPick family removed from the league (owner 2026-11-26: "clean up all
+// history free stream strategy" — stream slots are pure seeded PCG64 reads
+// with zero history input). Module kept at scripts/lib/streampick-rules.mjs.
 import { LITERATURE_FAMILY } from "./literature-rules.mjs";
 
 /** Phase-1 families: every fold is graded as it is produced. */
@@ -41,7 +43,6 @@ export const BASE_FAMILIES = [
     SEQUENCE_DYNAMICS_FAMILY,
     SKIPGATE_FAMILY,
     INSIGHT_FUSION_FAMILY,
-    STREAMPICK_FAMILY,
     LITERATURE_FAMILY,
 ];
 
@@ -49,4 +50,3 @@ export const BASE_FAMILIES = [
 export const PHASE2_FAMILIES = [CROSS_PANEL_FAMILY, META_VOTE_FAMILY, FUSION_CONSENSUS_FAMILY];
 
 /** Fixed-slot PCG64 stream champions (MEGA search exhibits). */
-export { STREAMPICK_FAMILY };
