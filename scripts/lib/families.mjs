@@ -28,6 +28,7 @@ import { FUSION_CONSENSUS_FAMILY } from "./insight-fusion-rules.mjs";
 // with zero history input). Module kept at scripts/lib/streampick-rules.mjs.
 import { LITERATURE_FAMILY } from "./literature-rules.mjs";
 import { ECHO_FAMILY } from "./echo-rules.mjs";
+import { RESONANCE_FAMILY } from "./resonance-rules.mjs";
 
 /** Phase-1 families: every fold is graded as it is produced. */
 export const BASE_FAMILIES = [
@@ -46,6 +47,7 @@ export const BASE_FAMILIES = [
     INSIGHT_FUSION_FAMILY,
     LITERATURE_FAMILY,
     ECHO_FAMILY,
+    RESONANCE_FAMILY,
 ];
 
 /** Phase-2 families: they read the base league's assembled fold votes. */
