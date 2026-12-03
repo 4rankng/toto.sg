@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generatedAt": "2026-11-30T18:47:59+08:00",
-  "nextDraw": 4240,
-  "folds": 1195,
+  "generatedAt": "2026-12-03T21:47:35+08:00",
+  "nextDraw": 4241,
+  "folds": 1196,
   "chance": {
    "expectedHitsPerLine": 0.7347,
    "hitsPer100Draws": 73.5,
@@ -54,7 +54,7 @@
    "name": "Hollow-Middle Barbell",
    "family": "Cross-Panel",
    "description": "Pins the lowest ball to the empirical first-position median and the highest to the top of the cage, then hollows out the middle \u2014 four balls packed into 36\u201346 and a line span locked to the modal 43.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 908,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -78,14 +78,14 @@
    "recent12": 10,
    "rank": 1,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.48,
+   "hotScore": 3.45,
    "lastPrizeDraw": 4196,
    "score100": 41
   },
@@ -94,7 +94,7 @@
    "name": "CLUSTER-DENSITY Pair Graph",
    "family": "Pairs",
    "description": "Greedy seed plus swap search for the six numbers with the densest co-occurrence z-scores across all 1,176 pairs \u2014 a set-level objective no per-ball estimator expresses.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 935,
    "meanHits": 0.78,
    "expectedHits": 0.7347,
@@ -118,14 +118,14 @@
    "recent12": 5,
    "rank": 2,
    "currentPick": [
-    2,
-    8,
+    7,
     12,
     15,
-    35,
-    46
+    21,
+    30,
+    35
    ],
-   "hotScore": 3.55,
+   "hotScore": 3.53,
    "lastPrizeDraw": 4208,
    "score100": 40
   },
@@ -134,7 +134,7 @@
    "name": "EWMA 20",
    "family": "Other",
    "description": "EWMA of hits with half-life 20 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 892,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -158,14 +158,14 @@
    "recent12": 8,
    "rank": 3,
    "currentPick": [
-    8,
     24,
     27,
     30,
     39,
-    43
+    43,
+    48
    ],
-   "hotScore": 3.54,
+   "hotScore": 3.51,
    "lastPrizeDraw": 4196,
    "score100": 40
   },
@@ -174,7 +174,7 @@
    "name": "No-Repeat Dial 928",
    "family": "No-Repeat Dial",
    "description": "Drops the previous draw's seven balls, then a fixed random dial (seed 928) picks 6 of the remaining 42. No other history is used.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 920,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -198,14 +198,14 @@
    "recent12": 9,
    "rank": 4,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.09,
+   "hotScore": 3.06,
    "lastPrizeDraw": 4201,
    "score100": 40
   },
@@ -214,7 +214,7 @@
    "name": "No-Repeat Dial 10677",
    "family": "No-Repeat Dial",
    "description": "Drops the previous draw's seven balls, then a fixed random dial (seed 10677) picks 6 of the remaining 42. No other history is used.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 921,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -238,14 +238,14 @@
    "recent12": 11,
    "rank": 5,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.36,
+   "hotScore": 3.34,
    "lastPrizeDraw": 4200,
    "score100": 40
   },
@@ -254,7 +254,7 @@
    "name": "No-Repeat Dial 11145",
    "family": "No-Repeat Dial",
    "description": "Drops the previous draw's seven balls, then a fixed random dial (seed 11145) picks 6 of the remaining 42. No other history is used.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 915,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -278,14 +278,14 @@
    "recent12": 9,
    "rank": 6,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 2.06,
+   "hotScore": 2.05,
    "lastPrizeDraw": 4218,
    "score100": 39
   },
@@ -294,7 +294,7 @@
    "name": "Water Element Set",
    "family": "Mark Six Charts",
    "description": "Water element set, He Tu tails 1 & 6 { 1, 6, 11, 16, 21, 26, 31, 36, 41, 46 }, form-ranked.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 894,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -319,13 +319,13 @@
    "rank": 7,
    "currentPick": [
     1,
-    22,
+    15,
     23,
     30,
     31,
     44
    ],
-   "hotScore": 5.26,
+   "hotScore": 5.22,
    "lastPrizeDraw": 4216,
    "score100": 39
   },
@@ -334,7 +334,7 @@
    "name": "Cold Zone Rotation",
    "family": "Blends",
    "description": "Hottest decade and coldest decade by 30-draw count; 3 hottest balls from the hot decade + 3 coldest from the cold decade; no-recycle refill from the hottest unblocked rest.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 880,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -358,14 +358,14 @@
    "recent12": 10,
    "rank": 8,
    "currentPick": [
-    1,
-    2,
     10,
-    40,
+    15,
+    16,
     42,
-    43
+    43,
+    48
    ],
-   "hotScore": 5.72,
+   "hotScore": 5.68,
    "lastPrizeDraw": 4227,
    "score100": 39
   },
@@ -374,7 +374,7 @@
    "name": "I-Ching Hexagram",
    "family": "Almanac & Time",
    "description": "Hexagram h = (day-of-year \u2212 1) mod 64 + 1; its yang-line ball set from the I-Ching table seeds the line; arithmetic completion ((h + 10k \u2212 1) mod 49 + 1).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 869,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -399,13 +399,13 @@
    "rank": 9,
    "currentPick": [
     1,
-    2,
-    3,
     4,
-    6,
-    24
+    5,
+    27,
+    37,
+    47
    ],
-   "hotScore": 2.4,
+   "hotScore": 2.38,
    "lastPrizeDraw": 4234,
    "score100": 39
   },
@@ -414,7 +414,7 @@
    "name": "Lag-3 Membership Blend",
    "family": "Echo & Lattice",
    "description": "Scores every ball by weighted membership in the last three draws (0.5/0.3/0.2) and plays the top six.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 917,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -438,14 +438,14 @@
    "recent12": 8,
    "rank": 10,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.67,
+   "hotScore": 3.65,
    "lastPrizeDraw": 4194,
    "score100": 39
   },
@@ -454,7 +454,7 @@
    "name": "Recency Comb",
    "family": "Echo & Lattice",
    "description": "Ranks all 49 balls by time since last appearance and plays every 6th from rank 2 \u2014 a spread across the recency ladder.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 877,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -478,14 +478,14 @@
    "recent12": 7,
    "rank": 11,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 4.33,
+   "hotScore": 4.3,
    "lastPrizeDraw": 4212,
    "score100": 39
   },
@@ -494,7 +494,7 @@
    "name": "Hot 40-Draw Streak",
    "family": "Hot & Cold",
    "description": "Raw hit count over the trailing 40 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 913,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -518,14 +518,14 @@
    "recent12": 7,
    "rank": 12,
    "currentPick": [
-    8,
-    24,
-    27,
+    7,
+    17,
     30,
     39,
-    43
+    43,
+    48
    ],
-   "hotScore": 4.38,
+   "hotScore": 4.35,
    "lastPrizeDraw": 4234,
    "score100": 39
   },
@@ -534,7 +534,7 @@
    "name": "LAG-MIX Carry Vote",
    "family": "Momentum",
    "description": "A harmonic-weighted vote over the last six draws \u2014 the previous draw weighs 1, the one before a half \u2014 pooling six lags of the thin carry-over effect.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 910,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -558,14 +558,14 @@
    "recent12": 8,
    "rank": 13,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.91,
+   "hotScore": 3.88,
    "lastPrizeDraw": 4194,
    "score100": 39
   },
@@ -574,7 +574,7 @@
    "name": "Max Entropy & Bonus Bridge",
    "family": "Structure",
    "description": "Rejects lines until every pairwise difference is unique (AC = 10, the ceiling) while embedding the strongest-lift triplet and all-time frequency leaders, centred on sum 150.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 876,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -598,14 +598,14 @@
    "recent12": 9,
    "rank": 14,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.45,
+   "hotScore": 3.42,
    "lastPrizeDraw": 4208,
    "score100": 39
   },
@@ -614,7 +614,7 @@
    "name": "Zero Repeat, Zero Consecutive",
    "family": "Structure",
    "description": "Excludes all six numbers of the previous draw and every adjacent pair, keeping the sum inside 115\u2013185 \u2014 a line structurally unlike the last result.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 877,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -638,14 +638,14 @@
    "recent12": 9,
    "rank": 15,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 8.88,
+   "hotScore": 8.82,
    "lastPrizeDraw": 4229,
    "score100": 39
   },
@@ -654,7 +654,7 @@
    "name": "Double Consecutive Runs",
    "family": "Structure",
    "description": "The two highest-count historical consecutive pairs (e.g. 22-23, 48-49) + 2 ensemble fills.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 864,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -679,13 +679,13 @@
    "rank": 16,
    "currentPick": [
     11,
-    22,
-    23,
     30,
     31,
-    32
+    32,
+    48,
+    49
    ],
-   "hotScore": 2.71,
+   "hotScore": 2.69,
    "lastPrizeDraw": 4196,
    "score100": 38
   },
@@ -694,7 +694,7 @@
    "name": "Sum Regression (OLS)",
    "family": "Sum Band",
    "description": "Ordinary-least-squares fit: next-draw appearance vector regressed on recent-window features (hit rates at lags) \u2014 the regression's fitted propensity.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 856,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -719,13 +719,13 @@
    "rank": 17,
    "currentPick": [
     11,
-    23,
+    16,
     30,
     35,
-    40,
-    46
+    37,
+    48
    ],
-   "hotScore": 3.44,
+   "hotScore": 3.41,
    "lastPrizeDraw": 4212,
    "score100": 38
   },
@@ -734,7 +734,7 @@
    "name": "Twice-in-Five",
    "family": "Other",
    "description": "Indicator of exactly 2 hits in the last 5 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 911,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -758,14 +758,14 @@
    "recent12": 12,
    "rank": 18,
    "currentPick": [
-    24,
+    26,
     27,
     28,
     37,
-    43,
-    45
+    48,
+    49
    ],
-   "hotScore": 4.61,
+   "hotScore": 4.58,
    "lastPrizeDraw": 4234,
    "score100": 38
   },
@@ -774,7 +774,7 @@
    "name": "EWMA 200",
    "family": "Other",
    "description": "EWMA of hits with half-life 200 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 883,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -798,14 +798,14 @@
    "recent12": 11,
    "rank": 19,
    "currentPick": [
-    8,
     15,
-    22,
     30,
+    35,
     37,
-    43
+    43,
+    49
    ],
-   "hotScore": 4.32,
+   "hotScore": 4.29,
    "lastPrizeDraw": 4190,
    "score100": 38
   },
@@ -814,7 +814,7 @@
    "name": "One Per Tail Digit",
    "family": "Structure",
    "description": "One ball per distinct last digit (mod-10).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 934,
    "meanHits": 0.78,
    "expectedHits": 0.7347,
@@ -839,13 +839,13 @@
    "rank": 20,
    "currentPick": [
     2,
-    8,
     18,
     28,
     38,
-    42
+    42,
+    48
    ],
-   "hotScore": 2.99,
+   "hotScore": 2.97,
    "lastPrizeDraw": 4211,
    "score100": 38
   },
@@ -854,7 +854,7 @@
    "name": "Root-7 Trio",
    "family": "Sum Band",
    "description": "3 balls from the digital-root-7 set {7,16,25,34,43} (ensemble-ranked, mask may drop members) + parity-balanced ensemble fills; no consecutive pairs.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 872,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -878,14 +878,14 @@
    "recent12": 12,
    "rank": 21,
    "currentPick": [
+    7,
     11,
     16,
-    23,
     30,
-    34,
+    35,
     43
    ],
-   "hotScore": 4.58,
+   "hotScore": 4.55,
    "lastPrizeDraw": 4233,
    "score100": 38
   },
@@ -894,7 +894,7 @@
    "name": "Hot Hand",
    "family": "Streaks",
    "description": "Hot-hand: P(hit | hit previous draw) per ball (same as markov but windowed).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 887,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -922,10 +922,10 @@
     12,
     25,
     28,
-    34,
+    43,
     47
    ],
-   "hotScore": 3.68,
+   "hotScore": 3.66,
    "lastPrizeDraw": 4225,
    "score100": 37
   },
@@ -934,7 +934,7 @@
    "name": "Lattice \u00d79",
    "family": "Pattern",
    "description": "9-step lattice.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 864,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -958,14 +958,14 @@
    "recent12": 8,
    "rank": 23,
    "currentPick": [
-    4,
-    13,
-    22,
+    5,
+    15,
     23,
-    31,
-    40
+    24,
+    32,
+    41
    ],
-   "hotScore": 4.25,
+   "hotScore": 4.22,
    "lastPrizeDraw": 4211,
    "score100": 37
   },
@@ -974,7 +974,7 @@
    "name": "MACD 12/26/9 Acceleration Crossover",
    "family": "Indicators",
    "description": "Captures positive MACD histogram divergence where short-term exponential velocity outpaces long-term trend.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 931,
    "meanHits": 0.78,
    "expectedHits": 0.7347,
@@ -998,14 +998,14 @@
    "recent12": 9,
    "rank": 24,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.18,
+   "hotScore": 3.16,
    "lastPrizeDraw": 4231,
    "score100": 37
   },
@@ -1014,7 +1014,7 @@
    "name": "Residue-4 Line",
    "family": "Structure",
    "description": "The residue-4 class {4,13,22,31,40,49} by recency, masked fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 906,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -1040,13 +1040,53 @@
    "currentPick": [
     4,
     13,
-    22,
-    28,
     31,
-    40
+    37,
+    40,
+    49
    ],
-   "hotScore": 5.61,
+   "hotScore": 5.57,
    "lastPrizeDraw": 4234,
+   "score100": 37
+  },
+  {
+   "id": "hot200",
+   "name": "Hot 200-Draw Streak",
+   "family": "Hot & Cold",
+   "description": "Raw hit count over the trailing 200 draws.",
+   "evaluatedDraws": 1196,
+   "totalHits": 868,
+   "meanHits": 0.73,
+   "expectedHits": 0.7347,
+   "zScore": -0.34,
+   "score": 34,
+   "totalPrizes": 31,
+   "effPrizes": 31,
+   "weightedPrizes": 33,
+   "depthPoints": 215,
+   "bestGroup": 5,
+   "tierCounts": {
+    "g1": 0,
+    "g2": 0,
+    "g3": 0,
+    "g4": 0,
+    "g5": 1,
+    "g6": 1,
+    "g7": 29
+   },
+   "twoPlusDraws": 183,
+   "recent12": 8,
+   "rank": 27,
+   "currentPick": [
+    11,
+    35,
+    39,
+    43,
+    48,
+    49
+   ],
+   "hotScore": 4.83,
+   "lastPrizeDraw": 4240,
    "score100": 37
   },
   {
@@ -1054,7 +1094,7 @@
    "name": "Red Number Group",
    "family": "Mark Six Charts",
    "description": "Membership of the Mark-Six RED group [1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46], ranked by form.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 915,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -1078,55 +1118,55 @@
    "recent12": 9,
    "rank": 26,
    "currentPick": [
-    8,
+    19,
     23,
+    24,
     30,
     35,
-    40,
-    46
+    40
    ],
-   "hotScore": 2.85,
+   "hotScore": 2.83,
    "lastPrizeDraw": 4212,
    "score100": 37
   },
   {
-   "id": "hot200",
-   "name": "Hot 200-Draw Streak",
-   "family": "Hot & Cold",
-   "description": "Raw hit count over the trailing 200 draws.",
-   "evaluatedDraws": 1195,
-   "totalHits": 868,
-   "meanHits": 0.73,
+   "id": "zodRooster",
+   "name": "Rooster Column",
+   "family": "Zodiac",
+   "description": "The Rooster zodiac column of the Mark-Six board { 10, 22, 34, 46 } (balls \u2261 column mod 12) \u2014 members by recency, masked ensemble fill to 6.",
+   "evaluatedDraws": 1196,
+   "totalHits": 889,
+   "meanHits": 0.74,
    "expectedHits": 0.7347,
-   "zScore": -0.34,
+   "zScore": 0.44,
    "score": 33,
-   "totalPrizes": 30,
-   "effPrizes": 30,
-   "weightedPrizes": 33,
-   "depthPoints": 215,
+   "totalPrizes": 25,
+   "effPrizes": 25,
+   "weightedPrizes": 32,
+   "depthPoints": 222,
    "bestGroup": 5,
    "tierCounts": {
     "g1": 0,
     "g2": 0,
     "g3": 0,
     "g4": 0,
-    "g5": 1,
-    "g6": 1,
-    "g7": 28
+    "g5": 4,
+    "g6": 0,
+    "g7": 21
    },
-   "twoPlusDraws": 183,
-   "recent12": 8,
-   "rank": 27,
+   "twoPlusDraws": 190,
+   "recent12": 10,
+   "rank": 34,
    "currentPick": [
-    8,
-    22,
+    10,
+    11,
+    30,
     35,
-    39,
-    43,
-    46
+    37,
+    40
    ],
-   "hotScore": 3.87,
-   "lastPrizeDraw": 4238,
+   "hotScore": 3.38,
+   "lastPrizeDraw": 4240,
    "score100": 37
   },
   {
@@ -1134,7 +1174,7 @@
    "name": "Centre Cross",
    "family": "Pattern",
    "description": "Center row 4 \u222a column 4 of the 7x7 grid {22,29,36,43, 4,11,18,25,32,39,46} \u2014 6 by recency, masked.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 893,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -1158,14 +1198,14 @@
    "recent12": 7,
    "rank": 28,
    "currentPick": [
+    11,
     16,
-    22,
     24,
     26,
     28,
-    34
+    30
    ],
-   "hotScore": 4.47,
+   "hotScore": 4.44,
    "lastPrizeDraw": 4208,
    "score100": 37
   },
@@ -1174,7 +1214,7 @@
    "name": "Date Wheel",
    "family": "Other",
    "description": "Seed = (next draw day + month) mod 49 + 1; ensemble fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 852,
    "meanHits": 0.71,
    "expectedHits": 0.7347,
@@ -1198,14 +1238,14 @@
    "recent12": 8,
    "rank": 29,
    "currentPick": [
-    8,
     11,
-    16,
-    23,
+    20,
     30,
-    35
+    35,
+    37,
+    40
    ],
-   "hotScore": 5.37,
+   "hotScore": 5.33,
    "lastPrizeDraw": 4234,
    "score100": 37
   },
@@ -1214,7 +1254,7 @@
    "name": "Digit-Sum Ladder",
    "family": "Other",
    "description": "Six balls carrying distinct digit-sums 1,2,3,4,5,6 + ensemble fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 878,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -1238,14 +1278,14 @@
    "recent12": 8,
    "rank": 30,
    "currentPick": [
-    1,
-    6,
     11,
-    22,
-    23,
-    30
+    24,
+    30,
+    32,
+    35,
+    40
    ],
-   "hotScore": 3.42,
+   "hotScore": 3.4,
    "lastPrizeDraw": 4227,
    "score100": 37
   },
@@ -1254,7 +1294,7 @@
    "name": "EWMA 100",
    "family": "Other",
    "description": "EWMA of hits with half-life 100 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 876,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -1278,14 +1318,14 @@
    "recent12": 8,
    "rank": 31,
    "currentPick": [
-    8,
-    22,
     30,
     37,
     39,
-    43
+    43,
+    48,
+    49
    ],
-   "hotScore": 5.03,
+   "hotScore": 5.0,
    "lastPrizeDraw": 4208,
    "score100": 37
   },
@@ -1294,7 +1334,7 @@
    "name": "Ganzhi Stem Day-Regime Harmony",
    "family": "Almanac & Time",
    "description": "Calendar-conditional alignment targeting Monday velocity leaders (18, 23, 34, 39, 47) or Thursday anchors (4, 11, 20, 42, 46).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 921,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -1318,14 +1358,14 @@
    "recent12": 8,
    "rank": 32,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 2.33,
+   "hotScore": 2.31,
    "lastPrizeDraw": 4226,
    "score100": 37
   },
@@ -1334,7 +1374,7 @@
    "name": "Wasserstein-1 Cage Transport Revert",
    "family": "Sequence",
    "description": "Counter-tilts on the Earth Mover's distance between consecutive draws, pulling the cage back after a jump and letting it drift after a quiet draw.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 890,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -1358,55 +1398,15 @@
    "recent12": 6,
    "rank": 33,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 4.11,
+   "hotScore": 4.09,
    "lastPrizeDraw": 4222,
-   "score100": 37
-  },
-  {
-   "id": "zodRooster",
-   "name": "Rooster Column",
-   "family": "Zodiac",
-   "description": "The Rooster zodiac column of the Mark-Six board { 10, 22, 34, 46 } (balls \u2261 column mod 12) \u2014 members by recency, masked ensemble fill to 6.",
-   "evaluatedDraws": 1195,
-   "totalHits": 889,
-   "meanHits": 0.74,
-   "expectedHits": 0.7347,
-   "zScore": 0.44,
-   "score": 32,
-   "totalPrizes": 24,
-   "effPrizes": 24,
-   "weightedPrizes": 32,
-   "depthPoints": 222,
-   "bestGroup": 5,
-   "tierCounts": {
-    "g1": 0,
-    "g2": 0,
-    "g3": 0,
-    "g4": 0,
-    "g5": 4,
-    "g6": 0,
-    "g7": 20
-   },
-   "twoPlusDraws": 190,
-   "recent12": 10,
-   "rank": 34,
-   "currentPick": [
-    10,
-    11,
-    22,
-    30,
-    34,
-    46
-   ],
-   "hotScore": 2.4,
-   "lastPrizeDraw": 4189,
    "score100": 37
   },
   {
@@ -1414,7 +1414,7 @@
    "name": "4 Odd \u00b7 4 High Mix",
    "family": "Structure",
    "description": "4 odd / 4 high.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 857,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -1439,13 +1439,13 @@
    "rank": 41,
    "currentPick": [
     11,
-    23,
+    16,
     30,
     35,
-    39,
-    40
+    37,
+    39
    ],
-   "hotScore": 5.37,
+   "hotScore": 5.33,
    "lastPrizeDraw": 4239,
    "score100": 37
   },
@@ -1454,7 +1454,7 @@
    "name": "Hot\u2013Cold Barbell",
    "family": "Blends",
    "description": "3 hottest + 3 coldest of the last 100 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 854,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -1479,13 +1479,13 @@
    "rank": 35,
    "currentPick": [
     1,
-    10,
+    2,
     11,
-    30,
     39,
-    45
+    45,
+    48
    ],
-   "hotScore": 3.11,
+   "hotScore": 3.08,
    "lastPrizeDraw": 4226,
    "score100": 37
   },
@@ -1494,7 +1494,7 @@
    "name": "Board Corners",
    "family": "Pattern",
    "description": "Board corners {1,7,43,49} + ensemble fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 898,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -1519,13 +1519,13 @@
    "rank": 36,
    "currentPick": [
     1,
-    11,
+    7,
     24,
     25,
-    30,
-    43
+    43,
+    49
    ],
-   "hotScore": 3.53,
+   "hotScore": 3.5,
    "lastPrizeDraw": 4234,
    "score100": 37
   },
@@ -1534,7 +1534,7 @@
    "name": "EWMA 25",
    "family": "Other",
    "description": "EWMA of hits with half-life 25 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 875,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -1558,14 +1558,14 @@
    "recent12": 6,
    "rank": 37,
    "currentPick": [
-    8,
     24,
     27,
     30,
     39,
-    43
+    43,
+    48
    ],
-   "hotScore": 3.68,
+   "hotScore": 3.65,
    "lastPrizeDraw": 4204,
    "score100": 37
   },
@@ -1574,7 +1574,7 @@
    "name": "Gap-Gradient Construction",
    "family": "Structure",
    "description": "Builds the line from gaps upward \u2014 one small (1\u20133), one large (9\u201314), three medium (4\u20138) gaps summing to a 33\u201340 span \u2014 matching the empirical delta profile.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 912,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -1599,13 +1599,13 @@
    "rank": 38,
    "currentPick": [
     10,
-    13,
-    18,
+    11,
+    17,
     30,
-    36,
-    43
+    37,
+    45
    ],
-   "hotScore": 3.34,
+   "hotScore": 3.31,
    "lastPrizeDraw": 4194,
    "score100": 37
   },
@@ -1614,7 +1614,7 @@
    "name": "Hot 4 \u00b7 Cold 2",
    "family": "Blends",
    "description": "Hot-4 + cold-2 blend.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 852,
    "meanHits": 0.71,
    "expectedHits": 0.7347,
@@ -1642,10 +1642,10 @@
     11,
     30,
     39,
-    43,
-    45
+    45,
+    48
    ],
-   "hotScore": 2.6,
+   "hotScore": 2.58,
    "lastPrizeDraw": 4227,
    "score100": 37
   },
@@ -1654,7 +1654,7 @@
    "name": "Markov Lift (Lag 2)",
    "family": "Sequence",
    "description": "Lag-2 Markov lift: P(hit | ball hit exactly 2 draws ago).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 876,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -1683,9 +1683,9 @@
     24,
     28,
     30,
-    46
+    43
    ],
-   "hotScore": 3.94,
+   "hotScore": 3.92,
    "lastPrizeDraw": 4234,
    "score100": 37
   },
@@ -1694,7 +1694,7 @@
    "name": "Hot\u2013Cold Sandwich",
    "family": "Other",
    "description": "Cold,hot,cold,hot,cold,hot \u2014 alternate the coldest and hottest balls of the last 100 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 854,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -1719,13 +1719,13 @@
    "rank": 42,
    "currentPick": [
     1,
-    10,
+    2,
     11,
-    30,
     39,
-    45
+    45,
+    48
    ],
-   "hotScore": 3.11,
+   "hotScore": 3.08,
    "lastPrizeDraw": 4226,
    "score100": 37
   },
@@ -1734,7 +1734,7 @@
    "name": "Six Distinct Tail Digits",
    "family": "Pattern",
    "description": "Forces six different last digits \u2014 tighter than the modal 5-distinct-endings regime \u2014 rejecting lines with more than one consecutive pair or sum below 115.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 885,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -1758,14 +1758,14 @@
    "recent12": 6,
    "rank": 43,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 4.2,
+   "hotScore": 4.17,
    "lastPrizeDraw": 4198,
    "score100": 37
   },
@@ -1774,7 +1774,7 @@
    "name": "Skip 12\u201320 Window",
    "family": "Gap & Due",
    "description": "Indicator of current skip \u2208 [12,20].",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 914,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -1805,7 +1805,7 @@
     33,
     35
    ],
-   "hotScore": 4.34,
+   "hotScore": 4.31,
    "lastPrizeDraw": 4195,
    "score100": 37
   },
@@ -1814,7 +1814,7 @@
    "name": "Sum Target 165",
    "family": "Other",
    "description": "Sum steered to 165.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 872,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -1839,13 +1839,13 @@
    "rank": 45,
    "currentPick": [
     11,
-    22,
-    23,
+    16,
     30,
-    39,
+    31,
+    37,
     40
    ],
-   "hotScore": 5.41,
+   "hotScore": 5.37,
    "lastPrizeDraw": 4234,
    "score100": 37
   },
@@ -1854,7 +1854,7 @@
    "name": "Triple Anchor",
    "family": "Triples",
    "description": "Seed the top historical triple (count-based, walk-forward); fill 3 to satisfy 5 distinct tails + sum 115-185 + 3odd/3low + \u22655 residues; discard anchor if impossible.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 861,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -1883,9 +1883,9 @@
     18,
     30,
     35,
-    39
+    37
    ],
-   "hotScore": 3.22,
+   "hotScore": 3.2,
    "lastPrizeDraw": 4229,
    "score100": 37
   },
@@ -1894,7 +1894,7 @@
    "name": "Short-Term Velocity Surfer",
    "family": "Momentum",
    "description": "Rides the six strongest blended 10- and 50-draw surges (velocity residuals over chance), holding the sum inside the peak 150\u2013179 tier with at least five distinct tail digits.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 884,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -1918,14 +1918,14 @@
    "recent12": 8,
    "rank": 47,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 4.76,
+   "hotScore": 4.72,
    "lastPrizeDraw": 4213,
    "score100": 37
   },
@@ -1934,7 +1934,7 @@
    "name": "CONSENSUS STACK Rank Fusion",
    "family": "Ensemble",
    "description": "Runs all nine estimators, lets each vote 1.0 down to 0.125 for its top eight, and plays the six balls the whole desk agrees on most.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 889,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -1958,14 +1958,14 @@
    "recent12": 10,
    "rank": 50,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.22,
+   "hotScore": 3.2,
    "lastPrizeDraw": 4239,
    "score100": 36
   },
@@ -1974,7 +1974,7 @@
    "name": "Additional-Ball Wheel",
    "family": "Cross-Panel",
    "description": "Locks the archive's best 7th-ball outlier out of the line entirely and fills the six slots from the uncrowded high-decade pool, reserving that ball for the bonus tier a System 7 would play.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 906,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -1998,14 +1998,14 @@
    "recent12": 16,
    "rank": 48,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.45,
+   "hotScore": 3.43,
    "lastPrizeDraw": 4233,
    "score100": 36
   },
@@ -2014,7 +2014,7 @@
    "name": "Bollinger 20-Draw Counter-Sum Channel",
    "family": "Indicators",
    "description": "Adaptive sum channel: targets lower sum (115\u2013148) after upper-band exhaustion, and upper sum (152\u2013188) after lower troughs.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 882,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -2038,14 +2038,14 @@
    "recent12": 13,
    "rank": 49,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.15,
+   "hotScore": 3.13,
    "lastPrizeDraw": 4212,
    "score100": 36
   },
@@ -2054,7 +2054,7 @@
    "name": "CUSUM Structural Drift Counter-Tilt",
    "family": "Indicators",
    "description": "Enforces 3 odd / 3 even parity with modal span (36\u201344) to correct cumulative sum drift.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 897,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -2078,14 +2078,14 @@
    "recent12": 10,
    "rank": 51,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 1.84,
+   "hotScore": 1.83,
    "lastPrizeDraw": 4212,
    "score100": 36
   },
@@ -2094,7 +2094,7 @@
    "name": "Digit-8 Set",
    "family": "Folk & Culture",
    "description": "Digit-8 balls {8,18,28,38,48}, form-ranked.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 922,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -2118,14 +2118,14 @@
    "recent12": 10,
    "rank": 52,
    "currentPick": [
-    8,
     11,
     18,
     28,
     30,
-    38
+    38,
+    48
    ],
-   "hotScore": 3.92,
+   "hotScore": 3.89,
    "lastPrizeDraw": 4233,
    "score100": 36
   },
@@ -2134,7 +2134,7 @@
    "name": "Harmonic Gap Rhythm",
    "family": "Gap & Due",
    "description": "Harmonic mean of the ball's inter-arrival gaps \u2014 shortest typical cycle wins.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 902,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -2158,14 +2158,14 @@
    "recent12": 9,
    "rank": 53,
    "currentPick": [
-    15,
+    5,
+    7,
+    17,
     24,
-    25,
-    34,
-    37,
-    46
+    48,
+    49
    ],
-   "hotScore": 4.0,
+   "hotScore": 3.97,
    "lastPrizeDraw": 4201,
    "score100": 36
   },
@@ -2174,7 +2174,7 @@
    "name": "Geometric Steps",
    "family": "Pattern",
    "description": "Geometric-progression gaps between sorted picks.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 867,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -2198,14 +2198,14 @@
    "recent12": 11,
    "rank": 54,
    "currentPick": [
-    4,
-    11,
-    18,
+    1,
+    2,
+    17,
     25,
-    32,
-    39
+    31,
+    37
    ],
-   "hotScore": 1.5,
+   "hotScore": 1.49,
    "lastPrizeDraw": 4227,
    "score100": 36
   },
@@ -2214,7 +2214,7 @@
    "name": "High-Sum Volume Barbell",
    "family": "Cross-Panel",
    "description": "The anti-quick-pick shape: five balls from the 32\u201349 range and one calendar ball, with the line's sum held above the crowded mid-sum zone and the wheel's best 7th-ball candidate reserved for the bonus slot.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 921,
    "meanHits": 0.77,
    "expectedHits": 0.7347,
@@ -2238,14 +2238,14 @@
    "recent12": 15,
    "rank": 55,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 4.39,
+   "hotScore": 4.36,
    "lastPrizeDraw": 4208,
    "score100": 36
   },
@@ -2254,7 +2254,7 @@
    "name": "Hot 10-Draw Streak",
    "family": "Hot & Cold",
    "description": "Raw hit count over the trailing 10 draws.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 851,
    "meanHits": 0.71,
    "expectedHits": 0.7347,
@@ -2278,14 +2278,14 @@
    "recent12": 10,
    "rank": 56,
    "currentPick": [
-    24,
-    27,
     31,
     37,
     40,
-    43
+    43,
+    48,
+    49
    ],
-   "hotScore": 2.79,
+   "hotScore": 2.78,
    "lastPrizeDraw": 4222,
    "score100": 36
   },
@@ -2294,7 +2294,7 @@
    "name": "Prime Mirror Twin & Composites",
    "family": "Cross-Panel",
    "description": "Locks one prime-to-prime mirror twin summing to 50 and bans every other prime, filling the last four slots with high-decade composites.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 874,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -2318,14 +2318,14 @@
    "recent12": 9,
    "rank": 57,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 2.71,
+   "hotScore": 2.69,
    "lastPrizeDraw": 4218,
    "score100": 36
   },
@@ -2334,7 +2334,7 @@
    "name": "Codex Parity Picker",
    "family": "Structure",
    "description": "From the top-14 ensemble pool pick the 6-ball line maximising ensemble score subject to a target odd-count parity template; if no line matches the parity target, fall back to the plain top-6.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 851,
    "meanHits": 0.71,
    "expectedHits": 0.7347,
@@ -2358,14 +2358,14 @@
    "recent12": 7,
    "rank": 58,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    40,
+    48
    ],
-   "hotScore": 2.66,
+   "hotScore": 2.64,
    "lastPrizeDraw": 4234,
    "score100": 36
   },
@@ -2374,7 +2374,7 @@
    "name": "3-3 Parity Picker",
    "family": "Structure",
    "description": "Enumerate C(k,6) from the ensemble's top pool; keep lines with exactly 3 odd / 3 even; pick the highest summed ensemble score.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 850,
    "meanHits": 0.71,
    "expectedHits": 0.7347,
@@ -2398,14 +2398,14 @@
    "recent12": 7,
    "rank": 59,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    40,
+    48
    ],
-   "hotScore": 2.79,
+   "hotScore": 2.77,
    "lastPrizeDraw": 4234,
    "score100": 36
   },
@@ -2414,7 +2414,7 @@
    "name": "High Primes",
    "family": "Sequence",
    "description": "High primes {37,41,43,47} extended by recency ranking.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 896,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -2438,14 +2438,14 @@
    "recent12": 10,
    "rank": 60,
    "currentPick": [
-    30,
+    11,
     31,
     37,
     41,
     43,
     47
    ],
-   "hotScore": 2.82,
+   "hotScore": 2.8,
    "lastPrizeDraw": 4227,
    "score100": 36
   },
@@ -2454,7 +2454,7 @@
    "name": "Induced 6-Node Subgraph & Markov Flow",
    "family": "Sequence",
    "description": "Greedy plus tournament selection over the fifteen internal pair edges, favouring positive co-occurrence Z and the incoming lag-1 Markov lift.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 898,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -2478,14 +2478,14 @@
    "recent12": 13,
    "rank": 61,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 1.98,
+   "hotScore": 1.97,
    "lastPrizeDraw": 4231,
    "score100": 36
   },
@@ -2494,7 +2494,7 @@
    "name": "Sum Momentum",
    "family": "Sum Band",
    "description": "Momentum of the draw-sum time series \u2014 balls whose appearances co-move with rising draw sums (hit-weighted sum trend correlation).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 905,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -2521,11 +2521,11 @@
     11,
     23,
     30,
-    32,
+    31,
     35,
-    46
+    40
    ],
-   "hotScore": 3.96,
+   "hotScore": 3.93,
    "lastPrizeDraw": 4210,
    "score100": 36
   },
@@ -2534,7 +2534,7 @@
    "name": "Dragon Column",
    "family": "Zodiac",
    "description": "The Dragon zodiac column of the Mark-Six board { 3, 15, 27, 39 } (balls \u2261 column mod 12) \u2014 members by recency, masked ensemble fill to 6.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 886,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -2565,8 +2565,48 @@
     30,
     39
    ],
-   "hotScore": 2.34,
+   "hotScore": 2.33,
    "lastPrizeDraw": 4189,
+   "score100": 36
+  },
+  {
+   "id": "positional",
+   "name": "Positional Favourites",
+   "family": "Structure",
+   "description": "For each sorted position i=1..6, take the most frequent ball in that position's window (P1:1-14, P2:7-21, P3:14-28, P4:22-36, P5:29-43, P6:36-49) over the last 200 draws; masked.",
+   "evaluatedDraws": 1196,
+   "totalHits": 921,
+   "meanHits": 0.77,
+   "expectedHits": 0.7347,
+   "zScore": 1.67,
+   "score": 29,
+   "totalPrizes": 25,
+   "effPrizes": 25,
+   "weightedPrizes": 28,
+   "depthPoints": 212,
+   "bestGroup": 5,
+   "tierCounts": {
+    "g1": 0,
+    "g2": 0,
+    "g3": 0,
+    "g4": 0,
+    "g5": 1,
+    "g6": 2,
+    "g7": 22
+   },
+   "twoPlusDraws": 186,
+   "recent12": 10,
+   "rank": 67,
+   "currentPick": [
+    2,
+    11,
+    17,
+    23,
+    43,
+    49
+   ],
+   "hotScore": 4.91,
+   "lastPrizeDraw": 4240,
    "score100": 36
   },
   {
@@ -2574,7 +2614,7 @@
    "name": "Longest-Unseen Pair",
    "family": "Sequence",
    "description": "The consecutive pair longest unseen in the last 200 draws seeds the line; ensemble fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 902,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -2598,14 +2638,14 @@
    "recent12": 9,
    "rank": 64,
    "currentPick": [
-    8,
     11,
-    23,
     30,
+    35,
     37,
-    38
+    38,
+    40
    ],
-   "hotScore": 4.26,
+   "hotScore": 4.23,
    "lastPrizeDraw": 4202,
    "score100": 36
   },
@@ -2614,7 +2654,7 @@
    "name": "Hawkes Self-Exciting Kernel Top-18",
    "family": "Indicators",
    "description": "Ranks the 49 balls by the discrete Hawkes arrival intensity with a five-draw half-life and samples six from the top 18.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 856,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -2638,14 +2678,14 @@
    "recent12": 6,
    "rank": 65,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.58,
+   "hotScore": 3.56,
    "lastPrizeDraw": 4206,
    "score100": 36
   },
@@ -2654,7 +2694,7 @@
    "name": "Pair-Z Chase",
    "family": "Pairs",
    "description": "Membership strength of the top positive co-occurrence pairs.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 877,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -2679,54 +2719,14 @@
    "rank": 66,
    "currentPick": [
     2,
-    8,
+    5,
     11,
     15,
-    23,
-    30
+    17,
+    49
    ],
-   "hotScore": 3.55,
+   "hotScore": 3.53,
    "lastPrizeDraw": 4227,
-   "score100": 36
-  },
-  {
-   "id": "positional",
-   "name": "Positional Favourites",
-   "family": "Structure",
-   "description": "For each sorted position i=1..6, take the most frequent ball in that position's window (P1:1-14, P2:7-21, P3:14-28, P4:22-36, P5:29-43, P6:36-49) over the last 200 draws; masked.",
-   "evaluatedDraws": 1195,
-   "totalHits": 921,
-   "meanHits": 0.77,
-   "expectedHits": 0.7347,
-   "zScore": 1.67,
-   "score": 28,
-   "totalPrizes": 24,
-   "effPrizes": 24,
-   "weightedPrizes": 28,
-   "depthPoints": 212,
-   "bestGroup": 5,
-   "tierCounts": {
-    "g1": 0,
-    "g2": 0,
-    "g3": 0,
-    "g4": 0,
-    "g5": 1,
-    "g6": 2,
-    "g7": 21
-   },
-   "twoPlusDraws": 186,
-   "recent12": 10,
-   "rank": 67,
-   "currentPick": [
-    2,
-    8,
-    22,
-    23,
-    43,
-    46
-   ],
-   "hotScore": 3.95,
-   "lastPrizeDraw": 4212,
    "score100": 36
   },
   {
@@ -2734,7 +2734,7 @@
    "name": "Powers of Three",
    "family": "Sequence",
    "description": "{1,3,9,27} + ensemble fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 879,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -2761,11 +2761,11 @@
     1,
     3,
     11,
-    23,
     27,
-    30
+    30,
+    35
    ],
-   "hotScore": 2.35,
+   "hotScore": 2.33,
    "lastPrizeDraw": 4191,
    "score100": 36
   },
@@ -2774,7 +2774,7 @@
    "name": "Sum Target 180",
    "family": "Other",
    "description": "Sum steered to 180 (upper band).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 890,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -2798,14 +2798,14 @@
    "recent12": 10,
    "rank": 69,
    "currentPick": [
-    8,
-    23,
+    11,
+    16,
     30,
     35,
     40,
-    44
+    48
    ],
-   "hotScore": 2.1,
+   "hotScore": 2.08,
    "lastPrizeDraw": 4196,
    "score100": 36
   },
@@ -2814,7 +2814,7 @@
    "name": "Tribonacci Line",
    "family": "Sequence",
    "description": "Tribonacci sequence (each term = sum of previous three: 1,2,4,7,13,24,44) projected onto the board, recency-ranked, masked fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 885,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -2839,13 +2839,13 @@
    "rank": 70,
    "currentPick": [
     1,
-    2,
     4,
+    7,
     13,
     24,
     44
    ],
-   "hotScore": 4.36,
+   "hotScore": 4.33,
    "lastPrizeDraw": 4215,
    "score100": 36
   },
@@ -2854,7 +2854,7 @@
    "name": "Rat Column",
    "family": "Zodiac",
    "description": "The Rat zodiac column of the Mark-Six board { 7, 19, 31, 43 } (balls \u2261 column mod 12) \u2014 members by recency, masked ensemble fill to 6.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 879,
    "meanHits": 0.74,
    "expectedHits": 0.7347,
@@ -2878,23 +2878,63 @@
    "recent12": 14,
    "rank": 71,
    "currentPick": [
+    7,
     11,
     19,
-    23,
     30,
     31,
     43
    ],
-   "hotScore": 3.4,
+   "hotScore": 3.37,
    "lastPrizeDraw": 4234,
    "score100": 36
+  },
+  {
+   "id": "shapeHighSum",
+   "name": "High-Sum Shape",
+   "family": "Other",
+   "description": "Among ensemble top-pool lines with sum \u2265185, maximise summed all-time frequency \u2014 the high-sum shape bet.",
+   "evaluatedDraws": 1196,
+   "totalHits": 879,
+   "meanHits": 0.74,
+   "expectedHits": 0.7347,
+   "zScore": 0.07,
+   "score": 28,
+   "totalPrizes": 25,
+   "effPrizes": 25,
+   "weightedPrizes": 27,
+   "depthPoints": 192,
+   "bestGroup": 6,
+   "tierCounts": {
+    "g1": 0,
+    "g2": 0,
+    "g3": 0,
+    "g4": 0,
+    "g5": 0,
+    "g6": 3,
+    "g7": 22
+   },
+   "twoPlusDraws": 168,
+   "recent12": 11,
+   "rank": 77,
+   "currentPick": [
+    28,
+    30,
+    35,
+    40,
+    48,
+    49
+   ],
+   "hotScore": 4.67,
+   "lastPrizeDraw": 4240,
+   "score100": 35
   },
   {
    "id": "apTrio",
    "name": "Arithmetic Trio",
    "family": "Other",
    "description": "An arithmetic progression (n, n+d, n+2d) embedded in the line; sum banded.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 912,
    "meanHits": 0.76,
    "expectedHits": 0.7347,
@@ -2918,14 +2958,14 @@
    "recent12": 12,
    "rank": 72,
    "currentPick": [
-    8,
+    5,
     11,
     23,
-    30,
     35,
-    43
+    37,
+    39
    ],
-   "hotScore": 1.83,
+   "hotScore": 1.82,
    "lastPrizeDraw": 4234,
    "score100": 35
   },
@@ -2934,7 +2974,7 @@
    "name": "Fusion Momentum",
    "family": "Fusion",
    "description": "Hawkes excitation, lag-1 inflow and trailing five-draw union membership fused 45/30/25; rides the hottest pool under the same shape gates.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 860,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -2958,14 +2998,14 @@
    "recent12": 10,
    "rank": 73,
    "currentPick": [
-    8,
     11,
-    22,
-    23,
     30,
-    35
+    35,
+    37,
+    39,
+    40
    ],
-   "hotScore": 3.56,
+   "hotScore": 3.54,
    "lastPrizeDraw": 4227,
    "score100": 35
   },
@@ -2974,7 +3014,7 @@
    "name": "Moon Age",
    "family": "Almanac & Time",
    "description": "Moon age (days since new moon) of the draw date; each moon-day has an affinity set (lunar 28-mansion sub-sets); form-ranked.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 869,
    "meanHits": 0.73,
    "expectedHits": 0.7347,
@@ -2998,14 +3038,14 @@
    "recent12": 9,
    "rank": 74,
    "currentPick": [
-    12,
-    22,
-    28,
-    32,
-    38,
-    42
+    11,
+    25,
+    29,
+    35,
+    39,
+    45
    ],
-   "hotScore": 2.28,
+   "hotScore": 2.26,
    "lastPrizeDraw": 4201,
    "score100": 35
   },
@@ -3014,7 +3054,7 @@
    "name": "Position-Edge Ladder",
    "family": "Structure",
    "description": "The all-time hottest ball in sorted position 1 (lowest ball of draws) + hottest in position 6 + ensemble ladder fill.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 894,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -3039,13 +3079,13 @@
    "rank": 75,
    "currentPick": [
     1,
-    8,
     11,
-    23,
     30,
-    35
+    35,
+    37,
+    49
    ],
-   "hotScore": 3.75,
+   "hotScore": 3.72,
    "lastPrizeDraw": 4208,
    "score100": 35
   },
@@ -3054,7 +3094,7 @@
    "name": "Quick Pick Control",
    "family": "Controls",
    "description": "Seeded uniform random 6-of-49 from balls not in the last draw. The honest chance baseline.",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 856,
    "meanHits": 0.72,
    "expectedHits": 0.7347,
@@ -3078,55 +3118,15 @@
    "recent12": 10,
    "rank": 76,
    "currentPick": [
-    6,
-    10,
-    15,
     23,
-    24,
-    29
-   ],
-   "hotScore": 1.55,
-   "lastPrizeDraw": 4175,
-   "score100": 35
-  },
-  {
-   "id": "shapeHighSum",
-   "name": "High-Sum Shape",
-   "family": "Other",
-   "description": "Among ensemble top-pool lines with sum \u2265185, maximise summed all-time frequency \u2014 the high-sum shape bet.",
-   "evaluatedDraws": 1195,
-   "totalHits": 879,
-   "meanHits": 0.74,
-   "expectedHits": 0.7347,
-   "zScore": 0.07,
-   "score": 27,
-   "totalPrizes": 24,
-   "effPrizes": 24,
-   "weightedPrizes": 27,
-   "depthPoints": 192,
-   "bestGroup": 6,
-   "tierCounts": {
-    "g1": 0,
-    "g2": 0,
-    "g3": 0,
-    "g4": 0,
-    "g5": 0,
-    "g6": 3,
-    "g7": 21
-   },
-   "twoPlusDraws": 168,
-   "recent12": 11,
-   "rank": 77,
-   "currentPick": [
-    8,
-    22,
-    28,
+    27,
+    33,
+    35,
     40,
-    44,
-    46
+    43
    ],
-   "hotScore": 3.7,
-   "lastPrizeDraw": 4234,
+   "hotScore": 1.54,
+   "lastPrizeDraw": 4175,
    "score100": 35
   },
   {
@@ -3134,7 +3134,7 @@
    "name": "FFG Peak Gap",
    "family": "Gap & Due",
    "description": "FFG: expected-hit score when current gap \u2248 the ball's theoretical average gap (n\u00b7ln2 style FFG curve).",
-   "evaluatedDraws": 1195,
+   "evaluatedDraws": 1196,
    "totalHits": 892,
    "meanHits": 0.75,
    "expectedHits": 0.7347,
@@ -3158,14 +3158,14 @@
    "recent12": 11,
    "rank": 78,
    "currentPick": [
-    6,
     10,
-    11,
     13,
     19,
+    29,
+    38,
     45
    ],
-   "hotScore": 1.89,
+   "hotScore": 1.87,
    "lastPrizeDraw": 4192,
    "score100": 35
   }

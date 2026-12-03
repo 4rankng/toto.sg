@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-30T10:48:00.192Z",
+  "generatedAt": "2026-12-03T13:47:36.406Z",
   "coverage": {
     "firstDraw": 2995,
-    "lastDraw": 4239,
-    "totalDraws": 1245,
+    "lastDraw": 4240,
+    "totalDraws": 1246,
     "firstDate": "2014-10-09",
-    "lastDate": "2026-11-30"
+    "lastDate": "2026-12-03"
   },
   "frequency": {
     "all": [
@@ -14,10 +14,10 @@
       148,
       154,
       160,
-      151,
+      152,
       149,
-      164,
-      156,
+      165,
+      157,
       156,
       150,
       161,
@@ -30,7 +30,7 @@
       148,
       148,
       144,
-      167,
+      168,
       151,
       157,
       141,
@@ -42,7 +42,7 @@
       156,
       160,
       134,
-      153,
+      154,
       161,
       157,
       158,
@@ -54,7 +54,7 @@
       153,
       160,
       121,
-      168,
+      169,
       142,
       161,
       166
@@ -65,22 +65,22 @@
       3,
       6,
       6,
-      6,
+      7,
       9,
+      10,
       9,
-      8,
       1,
       10,
       3,
       4,
-      6,
-      3,
-      7,
-      7,
-      4,
-      6,
-      4,
       5,
+      3,
+      6,
+      7,
+      4,
+      6,
+      4,
+      4,
       9,
       8,
       7,
@@ -93,11 +93,11 @@
       8,
       6,
       8,
-      6,
-      6,
+      7,
+      5,
       6,
       7,
-      4,
+      3,
       11,
       6,
       5,
@@ -105,7 +105,7 @@
       9,
       6,
       2,
-      7,
+      8,
       5,
       10,
       7
@@ -116,124 +116,124 @@
       {
         "number": 15,
         "count": 178,
-        "gap": 1
+        "gap": 2
       },
       {
         "number": 40,
         "count": 175,
-        "gap": 6
+        "gap": 7
       },
       {
         "number": 46,
-        "count": 168,
-        "gap": 1
+        "count": 169,
+        "gap": 0
       },
       {
         "number": 22,
-        "count": 167,
-        "gap": 4
+        "count": 168,
+        "gap": 0
       },
       {
         "number": 49,
         "count": 166,
-        "gap": 0
+        "gap": 1
       },
       {
         "number": 8,
-        "count": 164,
-        "gap": 3
+        "count": 165,
+        "gap": 0
       },
       {
         "number": 28,
         "count": 164,
-        "gap": 3
+        "gap": 4
       },
       {
         "number": 48,
         "count": 161,
-        "gap": 0
+        "gap": 1
       },
       {
         "number": 30,
         "count": 161,
-        "gap": 5
+        "gap": 6
       },
       {
         "number": 12,
         "count": 161,
-        "gap": 11
+        "gap": 12
       },
       {
         "number": 35,
         "count": 161,
-        "gap": 15
+        "gap": 16
       },
       {
         "number": 5,
         "count": 160,
-        "gap": 0
+        "gap": 1
       }
     ],
     "last50": [
       {
         "number": 39,
         "count": 11,
-        "gap": 10
+        "gap": 11
+      },
+      {
+        "number": 8,
+        "count": 10,
+        "gap": 0
       },
       {
         "number": 48,
         "count": 10,
-        "gap": 0
+        "gap": 1
       },
       {
         "number": 27,
         "count": 10,
-        "gap": 2
+        "gap": 3
       },
       {
         "number": 11,
         "count": 10,
-        "gap": 10
+        "gap": 11
       },
       {
-        "number": 7,
+        "number": 9,
         "count": 9,
         "gap": 0
       },
       {
-        "number": 43,
+        "number": 22,
         "count": 9,
-        "gap": 2
+        "gap": 0
       },
       {
-        "number": 8,
+        "number": 7,
+        "count": 9,
+        "gap": 1
+      },
+      {
+        "number": 43,
         "count": 9,
         "gap": 3
       },
       {
-        "number": 22,
-        "count": 9,
-        "gap": 4
-      },
-      {
         "number": 30,
         "count": 9,
-        "gap": 5
+        "gap": 6
       },
       {
-        "number": 9,
+        "number": 46,
         "count": 8,
         "gap": 0
       },
       {
         "number": 31,
         "count": 8,
-        "gap": 4
-      },
-      {
-        "number": 23,
-        "count": 8,
-        "gap": 10
+        "gap": 5
       }
     ]
   },
@@ -242,124 +242,124 @@
       {
         "number": 45,
         "count": 121,
-        "gap": 7
+        "gap": 8
       },
       {
         "number": 42,
         "count": 133,
-        "gap": 3
+        "gap": 4
       },
       {
         "number": 33,
         "count": 134,
-        "gap": 14
+        "gap": 15
       },
       {
         "number": 29,
         "count": 137,
-        "gap": 6
+        "gap": 7
       },
       {
         "number": 41,
         "count": 139,
-        "gap": 3
+        "gap": 4
       },
       {
         "number": 25,
         "count": 141,
-        "gap": 2
+        "gap": 3
       },
       {
         "number": 18,
         "count": 142,
-        "gap": 14
+        "gap": 15
       },
       {
         "number": 47,
         "count": 142,
-        "gap": 2
+        "gap": 3
       },
       {
         "number": 14,
         "count": 142,
-        "gap": 0
+        "gap": 1
       },
       {
         "number": 16,
         "count": 144,
-        "gap": 22
+        "gap": 23
       },
       {
         "number": 21,
         "count": 144,
-        "gap": 14
+        "gap": 15
       },
       {
         "number": 13,
         "count": 145,
-        "gap": 7
+        "gap": 8
       }
     ],
     "last50": [
       {
         "number": 1,
         "count": 1,
-        "gap": 38
+        "gap": 39
       },
       {
         "number": 10,
         "count": 1,
-        "gap": 8
+        "gap": 9
       },
       {
         "number": 45,
         "count": 2,
-        "gap": 7
+        "gap": 8
       },
       {
         "number": 3,
         "count": 3,
-        "gap": 16
+        "gap": 17
       },
       {
         "number": 12,
         "count": 3,
-        "gap": 11
+        "gap": 12
+      },
+      {
+        "number": 38,
+        "count": 3,
+        "gap": 7
       },
       {
         "number": 2,
         "count": 3,
-        "gap": 4
+        "gap": 5
       },
       {
         "number": 15,
         "count": 3,
-        "gap": 1
+        "gap": 2
       },
       {
         "number": 18,
         "count": 4,
-        "gap": 14
+        "gap": 15
+      },
+      {
+        "number": 21,
+        "count": 4,
+        "gap": 15
       },
       {
         "number": 20,
         "count": 4,
-        "gap": 12
+        "gap": 13
       },
       {
         "number": 13,
         "count": 4,
-        "gap": 7
-      },
-      {
-        "number": 38,
-        "count": 4,
-        "gap": 6
-      },
-      {
-        "number": 28,
-        "count": 4,
-        "gap": 3
+        "gap": 8
       }
     ]
   },
@@ -367,96 +367,96 @@
     {
       "number": 1,
       "count": 158,
-      "gap": 38
+      "gap": 39
     },
     {
       "number": 32,
       "count": 160,
-      "gap": 24
+      "gap": 25
     },
     {
       "number": 16,
       "count": 144,
-      "gap": 22
+      "gap": 23
     },
     {
       "number": 3,
       "count": 148,
-      "gap": 16
+      "gap": 17
     },
     {
       "number": 35,
       "count": 161,
-      "gap": 15
+      "gap": 16
     },
     {
       "number": 18,
       "count": 142,
-      "gap": 14
+      "gap": 15
     },
     {
       "number": 21,
       "count": 144,
-      "gap": 14
+      "gap": 15
     },
     {
       "number": 33,
       "count": 134,
-      "gap": 14
+      "gap": 15
     },
     {
       "number": 20,
       "count": 148,
-      "gap": 12
+      "gap": 13
     },
     {
       "number": 12,
       "count": 161,
-      "gap": 11
+      "gap": 12
     },
     {
       "number": 4,
       "count": 154,
-      "gap": 10
+      "gap": 11
     },
     {
       "number": 11,
       "count": 150,
-      "gap": 10
+      "gap": 11
     }
   ],
   "lastSeen": [
     {
       "number": 1,
-      "gap": 38
+      "gap": 39
     },
     {
       "number": 2,
-      "gap": 4
+      "gap": 5
     },
     {
       "number": 3,
-      "gap": 16
+      "gap": 17
     },
     {
       "number": 4,
-      "gap": 10
+      "gap": 11
     },
     {
       "number": 5,
-      "gap": 0
+      "gap": 1
     },
     {
       "number": 6,
-      "gap": 7
-    },
-    {
-      "number": 7,
       "gap": 0
     },
     {
+      "number": 7,
+      "gap": 1
+    },
+    {
       "number": 8,
-      "gap": 3
+      "gap": 0
     },
     {
       "number": 9,
@@ -464,168 +464,168 @@
     },
     {
       "number": 10,
-      "gap": 8
+      "gap": 9
     },
     {
       "number": 11,
-      "gap": 10
-    },
-    {
-      "number": 12,
       "gap": 11
     },
     {
-      "number": 13,
-      "gap": 7
-    },
-    {
-      "number": 14,
-      "gap": 0
-    },
-    {
-      "number": 15,
-      "gap": 1
-    },
-    {
-      "number": 16,
-      "gap": 22
-    },
-    {
-      "number": 17,
-      "gap": 1
-    },
-    {
-      "number": 18,
-      "gap": 14
-    },
-    {
-      "number": 19,
-      "gap": 8
-    },
-    {
-      "number": 20,
+      "number": 12,
       "gap": 12
     },
     {
-      "number": 21,
-      "gap": 14
+      "number": 13,
+      "gap": 8
     },
     {
-      "number": 22,
-      "gap": 4
-    },
-    {
-      "number": 23,
-      "gap": 10
-    },
-    {
-      "number": 24,
+      "number": 14,
       "gap": 1
     },
     {
-      "number": 25,
+      "number": 15,
       "gap": 2
     },
     {
-      "number": 26,
-      "gap": 3
+      "number": 16,
+      "gap": 23
     },
     {
-      "number": 27,
+      "number": 17,
       "gap": 2
     },
     {
-      "number": 28,
-      "gap": 3
-    },
-    {
-      "number": 29,
-      "gap": 6
-    },
-    {
-      "number": 30,
-      "gap": 5
-    },
-    {
-      "number": 31,
-      "gap": 4
-    },
-    {
-      "number": 32,
-      "gap": 24
-    },
-    {
-      "number": 33,
-      "gap": 14
-    },
-    {
-      "number": 34,
-      "gap": 1
-    },
-    {
-      "number": 35,
+      "number": 18,
       "gap": 15
     },
     {
-      "number": 36,
+      "number": 19,
+      "gap": 9
+    },
+    {
+      "number": 20,
+      "gap": 13
+    },
+    {
+      "number": 21,
+      "gap": 15
+    },
+    {
+      "number": 22,
+      "gap": 0
+    },
+    {
+      "number": 23,
+      "gap": 11
+    },
+    {
+      "number": 24,
+      "gap": 2
+    },
+    {
+      "number": 25,
+      "gap": 3
+    },
+    {
+      "number": 26,
       "gap": 4
     },
     {
-      "number": 37,
-      "gap": 2
-    },
-    {
-      "number": 38,
-      "gap": 6
-    },
-    {
-      "number": 39,
-      "gap": 10
-    },
-    {
-      "number": 40,
-      "gap": 6
-    },
-    {
-      "number": 41,
+      "number": 27,
       "gap": 3
     },
     {
-      "number": 42,
-      "gap": 3
+      "number": 28,
+      "gap": 4
     },
     {
-      "number": 43,
-      "gap": 2
-    },
-    {
-      "number": 44,
-      "gap": 5
-    },
-    {
-      "number": 45,
+      "number": 29,
       "gap": 7
     },
     {
+      "number": 30,
+      "gap": 6
+    },
+    {
+      "number": 31,
+      "gap": 5
+    },
+    {
+      "number": 32,
+      "gap": 25
+    },
+    {
+      "number": 33,
+      "gap": 15
+    },
+    {
+      "number": 34,
+      "gap": 0
+    },
+    {
+      "number": 35,
+      "gap": 16
+    },
+    {
+      "number": 36,
+      "gap": 5
+    },
+    {
+      "number": 37,
+      "gap": 3
+    },
+    {
+      "number": 38,
+      "gap": 7
+    },
+    {
+      "number": 39,
+      "gap": 11
+    },
+    {
+      "number": 40,
+      "gap": 7
+    },
+    {
+      "number": 41,
+      "gap": 4
+    },
+    {
+      "number": 42,
+      "gap": 4
+    },
+    {
+      "number": 43,
+      "gap": 3
+    },
+    {
+      "number": 44,
+      "gap": 6
+    },
+    {
+      "number": 45,
+      "gap": 8
+    },
+    {
       "number": 46,
-      "gap": 1
+      "gap": 0
     },
     {
       "number": 47,
-      "gap": 2
+      "gap": 3
     },
     {
       "number": 48,
-      "gap": 0
+      "gap": 1
     },
     {
       "number": 49,
-      "gap": 0
+      "gap": 1
     }
   ],
   "oddEven": [
     10,
-    97,
+    98,
     288,
     447,
     296,
@@ -637,7 +637,7 @@
     107,
     323,
     392,
-    294,
+    295,
     107,
     6
   ],
@@ -653,7 +653,7 @@
       },
       {
         "band": "120-149",
-        "count": 367
+        "count": 368
       },
       {
         "band": "150-179",
@@ -676,13 +676,13 @@
         "count": 0
       }
     ],
-    "mean": 149.65,
-    "median": 151,
+    "mean": 149.63,
+    "median": 150.5,
     "mode": 130,
     "modeCount": 20,
     "modalRange": "150-159",
     "modalRangeCount": 163,
-    "modalRangeShare": 13.09
+    "modalRangeShare": 13.08
   },
   "decades": [
     1.25,
@@ -692,7 +692,7 @@
     1.08
   ],
   "consecutive": {
-    "drawRate": 0.4659,
+    "drawRate": 0.4663,
     "topPairs": [
       {
         "a": 48,
@@ -774,7 +774,7 @@
     }
   ],
   "repeaters": {
-    "rate": 0.5828,
+    "rate": 0.5831,
     "avgCount": 0.76
   },
   "weekday": {
@@ -791,8 +791,8 @@
       "meanSum": 0
     },
     "Thu": {
-      "count": 588,
-      "meanSum": 149.14
+      "count": 589,
+      "meanSum": 149.1
     },
     "Fri": {
       "count": 35,
