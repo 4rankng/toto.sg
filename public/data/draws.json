@@ -72306,7 +72306,50 @@
       46
     ],
     "additional": 14,
+    "prizes": {
+      "g1": {
+        "share": 12386805,
+        "winners": 1
+      },
+      "g2": {
+        "share": 66869,
+        "winners": 21
+      },
+      "g3": {
+        "share": 1514,
+        "winners": 638
+      },
+      "g4": {
+        "share": 296,
+        "winners": 1782
+      },
+      "g5": {
+        "share": 50,
+        "winners": 34768
+      },
+      "g6": {
+        "share": 25,
+        "winners": 44464
+      },
+      "g7": {
+        "share": 10,
+        "winners": 616545
+      }
+    },
     "date": "2026-12-03",
     "draw": 4240
+  },
+  {
+    "numbers": [
+      12,
+      14,
+      20,
+      21,
+      47,
+      48
+    ],
+    "additional": 40,
+    "date": "2026-12-07",
+    "draw": 4241
   }
 ]
