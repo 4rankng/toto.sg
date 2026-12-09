@@ -4,6 +4,10 @@
 #   make deploy   regenerate nulls -> league -> export graph -> verify data -> build -> push image -> ship -> live check
 #   make ship     just pull + restart the container on the server (image already pushed)
 #   make caddy    ensure the toto.tingting.vip vhost exists and reload Caddy
+#                 (the vhost now lives in /opt/vfic/Caddyfile.template on the
+#                 server; flip_caddy.sh renders the Caddyfile from that template
+#                 on every vfic deploy and used to wipe the appended block,
+#                 which broke TLS for toto.tingting.vip on 2026-12-09)
 #   make check    live-endpoint smoke test (league contract + /api/latest)
 #   make nulls    recompute the EXACT combinatorial null tables offline and
 #                 rewrite the generated block in src/lib/insights-sequence-dynamics.ts
