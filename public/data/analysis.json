@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T10:46:44.383Z",
+  "generatedAt": "2026-12-10T10:46:43.647Z",
   "coverage": {
     "firstDraw": 2995,
-    "lastDraw": 4241,
-    "totalDraws": 1247,
+    "lastDraw": 4242,
+    "totalDraws": 1248,
     "firstDate": "2014-10-09",
-    "lastDate": "2026-12-07"
+    "lastDate": "2026-12-10"
   },
   "frequency": {
     "all": [
@@ -24,10 +24,10 @@
       145,
       143,
       178,
-      144,
+      145,
       148,
       142,
-      148,
+      149,
       149,
       145,
       168,
@@ -36,9 +36,9 @@
       141,
       146,
       151,
-      164,
+      165,
       137,
-      161,
+      162,
       156,
       160,
       134,
@@ -46,8 +46,8 @@
       161,
       157,
       158,
-      147,
-      150,
+      148,
+      151,
       175,
       139,
       133,
@@ -61,35 +61,35 @@
     ],
     "last50": [
       1,
-      3,
+      2,
       3,
       6,
       6,
       7,
-      9,
+      8,
       10,
       8,
       1,
+      9,
+      4,
+      4,
+      6,
+      3,
+      6,
+      7,
+      4,
+      6,
+      4,
+      5,
+      9,
+      8,
+      7,
+      6,
+      5,
+      9,
+      4,
+      5,
       10,
-      4,
-      4,
-      6,
-      3,
-      5,
-      7,
-      4,
-      6,
-      5,
-      5,
-      9,
-      8,
-      7,
-      6,
-      5,
-      9,
-      3,
-      5,
-      9,
       8,
       5,
       8,
@@ -97,11 +97,11 @@
       5,
       6,
       7,
-      3,
-      11,
+      4,
+      12,
       6,
       5,
-      7,
+      6,
       9,
       6,
       2,
@@ -116,124 +116,124 @@
       {
         "number": 15,
         "count": 178,
-        "gap": 3
+        "gap": 4
       },
       {
         "number": 40,
         "count": 175,
-        "gap": 8
+        "gap": 9
       },
       {
         "number": 46,
         "count": 169,
-        "gap": 1
+        "gap": 2
       },
       {
         "number": 22,
         "count": 168,
-        "gap": 1
+        "gap": 2
       },
       {
         "number": 49,
         "count": 166,
-        "gap": 2
+        "gap": 3
+      },
+      {
+        "number": 28,
+        "count": 165,
+        "gap": 0
       },
       {
         "number": 8,
         "count": 165,
-        "gap": 1
+        "gap": 2
       },
       {
-        "number": 28,
-        "count": 164,
-        "gap": 5
+        "number": 30,
+        "count": 162,
+        "gap": 0
       },
       {
         "number": 12,
         "count": 162,
-        "gap": 0
+        "gap": 1
       },
       {
         "number": 48,
         "count": 162,
-        "gap": 0
-      },
-      {
-        "number": 30,
-        "count": 161,
-        "gap": 7
+        "gap": 1
       },
       {
         "number": 35,
         "count": 161,
-        "gap": 17
+        "gap": 18
       },
       {
         "number": 5,
         "count": 160,
-        "gap": 2
+        "gap": 3
       }
     ],
     "last50": [
       {
-        "number": 48,
-        "count": 11,
+        "number": 39,
+        "count": 12,
         "gap": 0
       },
       {
-        "number": 39,
+        "number": 48,
         "count": 11,
-        "gap": 12
+        "gap": 1
+      },
+      {
+        "number": 30,
+        "count": 10,
+        "gap": 0
       },
       {
         "number": 8,
         "count": 10,
-        "gap": 1
-      },
-      {
-        "number": 11,
-        "count": 10,
-        "gap": 12
+        "gap": 2
       },
       {
         "number": 22,
-        "count": 9,
-        "gap": 1
-      },
-      {
-        "number": 7,
         "count": 9,
         "gap": 2
       },
       {
         "number": 27,
         "count": 9,
-        "gap": 4
+        "gap": 5
       },
       {
         "number": 43,
         "count": 9,
-        "gap": 4
+        "gap": 5
       },
       {
-        "number": 30,
+        "number": 11,
         "count": 9,
-        "gap": 7
+        "gap": 13
       },
       {
         "number": 9,
         "count": 8,
-        "gap": 1
+        "gap": 2
       },
       {
         "number": 46,
         "count": 8,
-        "gap": 1
+        "gap": 2
+      },
+      {
+        "number": 7,
+        "count": 8,
+        "gap": 3
       },
       {
         "number": 31,
         "count": 8,
-        "gap": 6
+        "gap": 7
       }
     ]
   },
@@ -242,60 +242,60 @@
       {
         "number": 45,
         "count": 121,
-        "gap": 9
+        "gap": 10
       },
       {
         "number": 42,
         "count": 133,
-        "gap": 5
+        "gap": 6
       },
       {
         "number": 33,
         "count": 134,
-        "gap": 16
+        "gap": 17
       },
       {
         "number": 29,
         "count": 137,
-        "gap": 8
+        "gap": 9
       },
       {
         "number": 41,
         "count": 139,
-        "gap": 5
+        "gap": 6
       },
       {
         "number": 25,
         "count": 141,
-        "gap": 4
+        "gap": 5
       },
       {
         "number": 18,
         "count": 142,
-        "gap": 16
+        "gap": 17
       },
       {
         "number": 14,
         "count": 143,
-        "gap": 0
+        "gap": 1
       },
       {
         "number": 47,
         "count": 143,
-        "gap": 0
-      },
-      {
-        "number": 16,
-        "count": 144,
-        "gap": 24
+        "gap": 1
       },
       {
         "number": 13,
         "count": 145,
-        "gap": 9
+        "gap": 10
       },
       {
         "number": 21,
+        "count": 145,
+        "gap": 1
+      },
+      {
+        "number": 16,
         "count": 145,
         "gap": 0
       }
@@ -304,62 +304,62 @@
       {
         "number": 1,
         "count": 1,
-        "gap": 40
+        "gap": 41
       },
       {
         "number": 10,
         "count": 1,
-        "gap": 10
+        "gap": 11
       },
       {
         "number": 45,
         "count": 2,
-        "gap": 9
+        "gap": 10
+      },
+      {
+        "number": 2,
+        "count": 2,
+        "gap": 7
       },
       {
         "number": 3,
         "count": 3,
-        "gap": 18
-      },
-      {
-        "number": 38,
-        "count": 3,
-        "gap": 8
-      },
-      {
-        "number": 2,
-        "count": 3,
-        "gap": 6
-      },
-      {
-        "number": 28,
-        "count": 3,
-        "gap": 5
+        "gap": 19
       },
       {
         "number": 15,
         "count": 3,
-        "gap": 3
+        "gap": 4
       },
       {
         "number": 18,
         "count": 4,
-        "gap": 16
+        "gap": 17
       },
       {
         "number": 13,
         "count": 4,
-        "gap": 9
+        "gap": 10
       },
       {
         "number": 12,
         "count": 4,
+        "gap": 1
+      },
+      {
+        "number": 20,
+        "count": 4,
+        "gap": 1
+      },
+      {
+        "number": 28,
+        "count": 4,
         "gap": 0
       },
       {
-        "number": 32,
-        "count": 5,
-        "gap": 26
+        "number": 38,
+        "count": 4,
+        "gap": 0
       }
     ]
   },
@@ -367,266 +367,266 @@
     {
       "number": 1,
       "count": 158,
-      "gap": 40
+      "gap": 41
     },
     {
       "number": 32,
       "count": 160,
-      "gap": 26
-    },
-    {
-      "number": 16,
-      "count": 144,
-      "gap": 24
+      "gap": 27
     },
     {
       "number": 3,
       "count": 148,
-      "gap": 18
+      "gap": 19
     },
     {
       "number": 35,
       "count": 161,
-      "gap": 17
+      "gap": 18
     },
     {
       "number": 18,
       "count": 142,
-      "gap": 16
+      "gap": 17
     },
     {
       "number": 33,
       "count": 134,
-      "gap": 16
+      "gap": 17
     },
     {
       "number": 4,
       "count": 154,
-      "gap": 12
+      "gap": 13
     },
     {
       "number": 11,
       "count": 150,
-      "gap": 12
+      "gap": 13
     },
     {
       "number": 23,
       "count": 151,
-      "gap": 12
-    },
-    {
-      "number": 39,
-      "count": 150,
-      "gap": 12
+      "gap": 13
     },
     {
       "number": 10,
       "count": 156,
+      "gap": 11
+    },
+    {
+      "number": 13,
+      "count": 145,
+      "gap": 10
+    },
+    {
+      "number": 45,
+      "count": 121,
       "gap": 10
     }
   ],
   "lastSeen": [
     {
       "number": 1,
-      "gap": 40
+      "gap": 41
     },
     {
       "number": 2,
-      "gap": 6
+      "gap": 7
     },
     {
       "number": 3,
-      "gap": 18
+      "gap": 19
     },
     {
       "number": 4,
-      "gap": 12
+      "gap": 13
     },
     {
       "number": 5,
-      "gap": 2
+      "gap": 3
     },
     {
       "number": 6,
-      "gap": 1
+      "gap": 2
     },
     {
       "number": 7,
-      "gap": 2
+      "gap": 3
     },
     {
       "number": 8,
-      "gap": 1
+      "gap": 2
     },
     {
       "number": 9,
-      "gap": 1
+      "gap": 2
     },
     {
       "number": 10,
-      "gap": 10
+      "gap": 11
     },
     {
       "number": 11,
-      "gap": 12
+      "gap": 13
     },
     {
       "number": 12,
-      "gap": 0
+      "gap": 1
     },
     {
       "number": 13,
-      "gap": 9
-    },
-    {
-      "number": 14,
-      "gap": 0
-    },
-    {
-      "number": 15,
-      "gap": 3
-    },
-    {
-      "number": 16,
-      "gap": 24
-    },
-    {
-      "number": 17,
-      "gap": 3
-    },
-    {
-      "number": 18,
-      "gap": 16
-    },
-    {
-      "number": 19,
       "gap": 10
     },
     {
-      "number": 20,
-      "gap": 0
-    },
-    {
-      "number": 21,
-      "gap": 0
-    },
-    {
-      "number": 22,
+      "number": 14,
       "gap": 1
     },
     {
-      "number": 23,
-      "gap": 12
-    },
-    {
-      "number": 24,
-      "gap": 3
-    },
-    {
-      "number": 25,
+      "number": 15,
       "gap": 4
     },
     {
-      "number": 26,
-      "gap": 5
+      "number": 16,
+      "gap": 0
     },
     {
-      "number": 27,
+      "number": 17,
       "gap": 4
     },
     {
-      "number": 28,
-      "gap": 5
-    },
-    {
-      "number": 29,
-      "gap": 8
-    },
-    {
-      "number": 30,
-      "gap": 7
-    },
-    {
-      "number": 31,
-      "gap": 6
-    },
-    {
-      "number": 32,
-      "gap": 26
-    },
-    {
-      "number": 33,
-      "gap": 16
-    },
-    {
-      "number": 34,
-      "gap": 1
-    },
-    {
-      "number": 35,
+      "number": 18,
       "gap": 17
     },
     {
-      "number": 36,
-      "gap": 6
+      "number": 19,
+      "gap": 0
     },
     {
-      "number": 37,
-      "gap": 4
-    },
-    {
-      "number": 38,
-      "gap": 8
-    },
-    {
-      "number": 39,
-      "gap": 12
-    },
-    {
-      "number": 40,
-      "gap": 8
-    },
-    {
-      "number": 41,
-      "gap": 5
-    },
-    {
-      "number": 42,
-      "gap": 5
-    },
-    {
-      "number": 43,
-      "gap": 4
-    },
-    {
-      "number": 44,
-      "gap": 7
-    },
-    {
-      "number": 45,
-      "gap": 9
-    },
-    {
-      "number": 46,
+      "number": 20,
       "gap": 1
     },
     {
-      "number": 47,
+      "number": 21,
+      "gap": 1
+    },
+    {
+      "number": 22,
+      "gap": 2
+    },
+    {
+      "number": 23,
+      "gap": 13
+    },
+    {
+      "number": 24,
+      "gap": 4
+    },
+    {
+      "number": 25,
+      "gap": 5
+    },
+    {
+      "number": 26,
+      "gap": 6
+    },
+    {
+      "number": 27,
+      "gap": 5
+    },
+    {
+      "number": 28,
       "gap": 0
+    },
+    {
+      "number": 29,
+      "gap": 9
+    },
+    {
+      "number": 30,
+      "gap": 0
+    },
+    {
+      "number": 31,
+      "gap": 7
+    },
+    {
+      "number": 32,
+      "gap": 27
+    },
+    {
+      "number": 33,
+      "gap": 17
+    },
+    {
+      "number": 34,
+      "gap": 2
+    },
+    {
+      "number": 35,
+      "gap": 18
+    },
+    {
+      "number": 36,
+      "gap": 7
+    },
+    {
+      "number": 37,
+      "gap": 5
+    },
+    {
+      "number": 38,
+      "gap": 0
+    },
+    {
+      "number": 39,
+      "gap": 0
+    },
+    {
+      "number": 40,
+      "gap": 9
+    },
+    {
+      "number": 41,
+      "gap": 6
+    },
+    {
+      "number": 42,
+      "gap": 6
+    },
+    {
+      "number": 43,
+      "gap": 5
+    },
+    {
+      "number": 44,
+      "gap": 8
+    },
+    {
+      "number": 45,
+      "gap": 10
+    },
+    {
+      "number": 46,
+      "gap": 2
+    },
+    {
+      "number": 47,
+      "gap": 1
     },
     {
       "number": 48,
-      "gap": 0
+      "gap": 1
     },
     {
       "number": 49,
-      "gap": 2
+      "gap": 3
     }
   ],
   "oddEven": [
     10,
     98,
-    289,
+    290,
     447,
     296,
     96,
@@ -635,7 +635,7 @@
   "lowHigh": [
     16,
     107,
-    323,
+    324,
     392,
     296,
     107,
@@ -657,7 +657,7 @@
       },
       {
         "band": "150-179",
-        "count": 412
+        "count": 413
       },
       {
         "band": "180-209",
@@ -676,23 +676,23 @@
         "count": 0
       }
     ],
-    "mean": 149.64,
+    "mean": 149.66,
     "median": 151,
     "mode": 130,
     "modeCount": 20,
     "modalRange": "150-159",
     "modalRangeCount": 163,
-    "modalRangeShare": 13.07
+    "modalRangeShare": 13.06
   },
   "decades": [
     1.25,
     1.21,
     1.22,
-    1.24,
+    1.25,
     1.08
   ],
   "consecutive": {
-    "drawRate": 0.4667,
+    "drawRate": 0.4671,
     "topPairs": [
       {
         "a": 48,
@@ -774,7 +774,7 @@
     }
   ],
   "repeaters": {
-    "rate": 0.5827,
+    "rate": 0.5822,
     "avgCount": 0.76
   },
   "weekday": {
@@ -791,8 +791,8 @@
       "meanSum": 0
     },
     "Thu": {
-      "count": 589,
-      "meanSum": 149.1
+      "count": 590,
+      "meanSum": 149.14
     },
     "Fri": {
       "count": 35,
