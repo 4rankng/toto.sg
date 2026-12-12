@@ -12,10 +12,13 @@
 //                    metric fields (recent12, score, twoPlusDraws, …),
 //                    payout-family rows, and any drift of the chance nulls
 //                    from the hypergeometric constants the league is scored
-//                    against. Every table row's currentPick is then
-//                    recomputed from draws.json through the league's own
-//                    spec assembly (scripts/lib/league-specs.mjs) for the
-//                    draw after the last archived one — from the rules,
+//                    against — which are themselves re-derived from the
+//                    draw: C(6,k)·C(43,6−k)/C(49,6) for k matched numbers
+//                    and the (6−k)/43 split for the additional number. Every
+//                    table row's currentPick is then recomputed from
+//                    draws.json through the league's own spec assembly
+//                    (scripts/lib/league-specs.mjs) for the draw after the
+//                    last archived one — from the rules,
 //                    except that a rule which is not reproducible across
 //                    processes contributes the line the league build
 //                    recorded for this archive in data/league-cache.json —
@@ -36,7 +39,7 @@
 //                    a contract breach, not a formatting nit.
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { CHANCE } from "./lib/league-eval.mjs";
+import { CHANCE, TIER_WEIGHTS } from "./lib/league-eval.mjs";
 import { archiveHashes, assembleLeague, currentPicksFromRules } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 
@@ -104,6 +107,67 @@ const checkAnalysis = (analysis, draws) => {
     check(era.length === analysis?.coverage?.totalDraws, `analysis.json: coverage.totalDraws (${analysis?.coverage?.totalDraws}) ≠ era draws (${era.length})`);
 };
 
+// The artifact loop below only proves the constants and the artifact agree
+// with each other, so a wrong constant passes it as long as the artifact was
+// built from it. This re-derives the tier probabilities from the 6/49 draw
+// itself and shares nothing with league-eval.mjs but the names and the tier
+// ladder:
+//   * a line matches exactly k of the six winning numbers in C(6,k)·C(43,6−k)
+//     of the C(49,6) equally likely lines;
+//   * given k, the line's other 6−k numbers are among the 43 balls that were
+//     not drawn as winning numbers — the pool the additional number is drawn
+//     from — so it is on the line with probability (6−k)/43 and off it with
+//     (37+k)/43;
+//   * the seven groups partition the chance of 3+ matches, and the score's
+//     chance null is Σ P(group)·TIER_WEIGHTS(group); both per-100 constants
+//     are published to two decimals.
+const EXACT_TOLERANCE = 1e-15;
+const checkChanceFromFirstPrinciples = () => {
+    // Integer binomials, so the only rounding is the final division.
+    const choose = (n, k) => {
+        let r = 1;
+        for (let i = 1; i <= k; i += 1) r = Math.round((r * (n - k + i)) / i);
+        return r;
+    };
+    const pExactly = (k) => (choose(6, k) * choose(43, 6 - k)) / choose(49, 6);
+    const withAdditional = (k) => (pExactly(k) * (6 - k)) / 43;
+    const withoutAdditional = (k) => (pExactly(k) * (37 + k)) / 43;
+    const expectTier = (group, derived) => {
+        check(
+            Math.abs(CHANCE[`tierG${group}`] - derived) < EXACT_TOLERANCE,
+            `CHANCE.tierG${group} must be ${derived} from first principles — P(k matches)·(6−k)/43 with the additional, P(k matches)·(37+k)/43 without — found ${CHANCE[`tierG${group}`]}`,
+        );
+    };
+    expectTier(1, pExactly(6)); // six matched: no line number left for the additional
+    expectTier(2, withAdditional(5));
+    expectTier(3, withoutAdditional(5));
+    expectTier(4, withAdditional(4));
+    expectTier(5, withoutAdditional(4));
+    expectTier(6, withAdditional(3));
+    expectTier(7, withoutAdditional(3));
+
+    // The aggregates run over the published tiers, so a constant that is
+    // wrong makes its own sum disagree with the constant published for it.
+    const published = [1, 2, 3, 4, 5, 6, 7].map((group) => CHANCE[`tierG${group}`]);
+    const prizeChance = pExactly(3) + pExactly(4) + pExactly(5) + pExactly(6);
+    const tierSum = published.reduce((a, b) => a + b, 0);
+    check(
+        Math.abs(tierSum - prizeChance) < EXACT_TOLERANCE,
+        `the seven tier probabilities must sum to the chance of 3+ matches ${prizeChance}, found ${tierSum}`,
+    );
+    const weighted = published.reduce((sum, p, i) => sum + p * TIER_WEIGHTS[i + 1], 0);
+    // Both per-100 constants are published to two decimals.
+    const per100 = (perDraw) => Math.round(perDraw * 10000) / 100;
+    check(
+        per100(tierSum) === CHANCE.prizesPer100Draws,
+        `CHANCE.prizesPer100Draws must be 100 × the sum of the tier probabilities to two decimals (${per100(tierSum)}), found ${CHANCE.prizesPer100Draws}`,
+    );
+    check(
+        per100(weighted) === CHANCE.weightedPrizesPer100Draws,
+        `CHANCE.weightedPrizesPer100Draws must be 100 × Σ P(tier)·TIER_WEIGHTS(tier) to two decimals (${per100(weighted)}), found ${CHANCE.weightedPrizesPer100Draws}`,
+    );
+};
+
 const checkStrategies = (league) => {
     check(league?.meta != null, "strategies.json: missing meta");
     check(typeof league?.meta?.generatedAt === "string", "strategies.json: meta.generatedAt missing");
@@ -112,6 +176,7 @@ const checkStrategies = (league) => {
     for (const key of Object.keys(CHANCE)) {
         check(league?.meta?.chance?.[key] === CHANCE[key], `strategies.json: meta.chance.${key} must equal the chance constant ${CHANCE[key]}`);
     }
+    checkChanceFromFirstPrinciples();
     check(Array.isArray(league?.meta?.families) && league.meta.families.length > 0, "strategies.json: meta.families missing");
     const banned = league?.meta?.families?.filter((f) => /pari|gambler|payout/i.test(f)) ?? [];
     check(banned.length === 0, `strategies.json: payout families are out of scope: ${banned.join(", ")}`);
@@ -423,6 +488,9 @@ const main = async () => {
     console.log(`✓ analysis.json   ${analysis.coverage.totalDraws} 6/49-era draws, ${Object.keys(analysis).length} sections`);
     console.log(
         `✓ strategies.json ${league.strategies.length} strategies, ${league.meta.families.length} families, chance score ${league.meta.chance.weightedPrizesPer100Draws}/100 draws`,
+    );
+    console.log(
+        `✓ chance         G1–G7 re-derived from first principles — C(6,k)·C(43,6−k)/C(49,6) and the (6−k)/43 additional split; tiers sum to ${CHANCE.prizesPer100Draws} prizes and weigh ${CHANCE.weightedPrizesPer100Draws} points per 100 draws`,
     );
     if (pickedFor) {
         console.log(
