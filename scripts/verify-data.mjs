@@ -12,7 +12,11 @@
 //                    metric fields (recent12, score, twoPlusDraws, …),
 //                    payout-family rows, and any drift of the chance nulls
 //                    from the hypergeometric constants the league is scored
-//                    against.
+//                    against. Every table row's currentPick is then
+//                    recomputed, cache-free, from draws.json through the
+//                    league's own spec assembly (scripts/lib/league-specs.mjs)
+//                    for the draw after the last archived one: a pick that is
+//                    not what its rule produces is stale and fails per row.
 //   prize-events.json
 //                    the prize-hit ledger: one entry per (strategy, prize
 //                    fold) — draw, date, tier, line. Every entry must
@@ -29,6 +33,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { CHANCE } from "./lib/league-eval.mjs";
+import { assembleLeague, currentPicksFromRules } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 
 const DATA_DIR = fileURLToPath(new URL("../public/data/", import.meta.url));
@@ -151,6 +156,45 @@ const checkStrategies = (league) => {
     check(ranks.size === league.strategies.length, "strategies.json: ranks must be a permutation of 1..N");
 };
 
+// The fresh-pick gate. The league caches each strategy's current pick, and
+// no shape check above can tell a fresh pick from one an old draw left
+// behind. So every table row's pick is recomputed from the committed
+// archive — no cache, no network — through the same spec assembly the
+// league builds with, and must be the line its rule produces for the draw
+// after the last archived one.
+const checkCurrentPicks = (league, draws) => {
+    let assembly;
+    try {
+        assembly = assembleLeague(draws);
+    } catch (err) {
+        failures.push(`currentPick gate: the league cannot be assembled from draws.json — ${err.message}`);
+        return;
+    }
+    // The league always picks for the draw after the last archived one; an
+    // artifact built for any other draw was not rebuilt after the archive
+    // grew, and its picks belong to that older draw.
+    check(
+        league?.meta?.nextDraw === assembly.nextDrawNo,
+        `strategies.json: meta.nextDraw (${league?.meta?.nextDraw}) is not the draw after the last archived one (${assembly.nextDrawNo}) — the league is stale, rerun npm run league`,
+    );
+    let picks;
+    try {
+        picks = currentPicksFromRules(assembly);
+    } catch (err) {
+        failures.push(`currentPick gate: a rule failed on draw ${assembly.nextDrawNo} — ${err.message}`);
+        return;
+    }
+    const line = (pick) => (Array.isArray(pick) ? pick.join(", ") : JSON.stringify(pick));
+    for (const row of league?.strategies ?? []) {
+        if (!picks.has(row?.id)) {
+            check(false, `${row?.id}: artifact [${line(row?.currentPick)}] vs rules [] — no rule with this id in the family registry`);
+            continue;
+        }
+        check(line(row?.currentPick) === line(picks.get(row.id)), `${row?.id}: artifact [${line(row?.currentPick)}] vs rules [${line(picks.get(row.id))}]`);
+    }
+    return assembly.nextDrawNo;
+};
+
 
 const checkCrossPanelPlaybook = (playbook, league) => {
     check(playbook?.meta != null, "cross-panel-playbook.json: missing meta");
@@ -266,6 +310,7 @@ const main = async () => {
 
     const league = await read("strategies.json");
     checkStrategies(league);
+    const pickedFor = checkCurrentPicks(league, draws);
 
     const prizeEvents = await read("prize-events.json");
     checkPrizeEvents(prizeEvents, league, draws);
@@ -286,6 +331,9 @@ const main = async () => {
     console.log(
         `✓ strategies.json ${league.strategies.length} strategies, ${league.meta.families.length} families, chance score ${league.meta.chance.weightedPrizesPer100Draws}/100 draws`,
     );
+    if (pickedFor !== undefined) {
+        console.log(`✓ currentPick     ${league.strategies.length} table rows re-picked from draws.json for draw #${pickedFor} (no cache) — every pick matches its rule`);
+    }
     console.log(
         `✓ prize-events.json ${Object.values(prizeEvents.strategies).reduce((a, list) => a + list.length, 0)} prize folds across ${Object.keys(prizeEvents.strategies).length} strategies`,
     );
