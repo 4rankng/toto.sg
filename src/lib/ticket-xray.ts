@@ -125,7 +125,7 @@ export function computeBoardLenses(eraDraws: Draw[], analysis: Analysis, league?
     const rsiDisplay = rsiValues.map((v) => `${v}`);
 
 
-    // 7. Bot Votes
+    // 6. Bot Votes
     const votes = new Array(49).fill(0);
     const stratTotal = league?.strategies.length ?? 0;
     if (league) {

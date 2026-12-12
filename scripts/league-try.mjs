@@ -14,8 +14,8 @@
 //
 // COST NOTE (--help): a PHASE-2 target (crossPanel, metaVote, fusionConsensus)
 // reads the base league's assembled fold votes, so its trial first evaluates
-// EVERY base rule over the window — 348 rules × folds fold evaluations —
-// before the requested rule runs. Same for --family runs over many rules.
+// EVERY base rule over the window — folds fold evaluations each — before the
+// requested rule runs. Same for --family runs over many rules.
 import { readFile } from "node:fs/promises";
 import { CHANCE, evaluateStrategy, WARMUP_DRAWS } from "./lib/league-eval.mjs";
 import { assembleLeague } from "./lib/league-specs.mjs";
