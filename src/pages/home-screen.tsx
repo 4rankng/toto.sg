@@ -298,7 +298,7 @@ export const HomeScreen = () => {
                 <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:col-span-5">
                     <Panel
                         title="Number board"
-                        description="How often each number appeared across 7 indicator lenses. Colour shows deviation."
+                        description={`How often each number appeared across ${windows.length} indicator lenses. Colour shows deviation.`}
                         className="flex-1"
                         bodyClassName="flex flex-1 flex-col"
                         footer={
