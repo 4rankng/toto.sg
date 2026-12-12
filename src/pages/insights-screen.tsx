@@ -270,7 +270,7 @@ interface IndexPanel {
     label: string;
 }
 
-/** The nine galleries in reading order with all 128 panels. */
+/** The galleries in reading order; the header and the page index derive every count from this list. */
 const SECTIONS: { id: string; label: string; panels: IndexPanel[] }[] = [
     {
         id: "the-numbers",
@@ -440,7 +440,7 @@ const SECTIONS: { id: string; label: string; panels: IndexPanel[] }[] = [
     },
     {
         id: "order-geometry",
-        label: "10. Order geometry & additive structure",
+        label: "Order geometry & additive structure",
         panels: [
             { id: "panel-mahalanobis-ellipsoid", label: "Mahalanobis ellipsoid" },
             { id: "panel-gap-curvature", label: "Gap curvature" },
@@ -454,7 +454,7 @@ const SECTIONS: { id: string; label: string; panels: IndexPanel[] }[] = [
     },
     {
         id: "stream-dynamics",
-        label: "11. Sequence dynamics & point processes",
+        label: "Sequence dynamics & point processes",
         panels: [
             { id: "panel-wasserstein-transport", label: "Wasserstein transport" },
             { id: "panel-lempel-ziv", label: "Lempel-Ziv complexity" },
@@ -468,7 +468,7 @@ const SECTIONS: { id: string; label: string; panels: IndexPanel[] }[] = [
     },
 ];
 
-/** Every panel in reading order, numbered 1..128. */
+/** Every panel in reading order, numbered from 1. */
 const PANEL_INDEX = SECTIONS.flatMap((section) => section.panels).map((panel, index) => ({
     id: panel.id,
     label: panel.label,
