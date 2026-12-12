@@ -22,20 +22,21 @@
 // Every draw gets a rolling SHA-256 prefix hash; an entry is reused only when
 // its recorded prefix hash matches. A new draw appends one fold and recomputes
 // nothing else; an edit anywhere in the archive invalidates exactly the folds
-// whose prefix changed. The current pick is cached against the hash of the
-// whole archive.
+// whose prefix changed. The current pick depends on the whole archive, so it
+// is cached against the rolling hash after the LAST ARCHIVED draw, and reused
+// only when its recorded hash equals that one. The next draw is never
+// archived and has no prefix hash of its own: an entry without a hash, or
+// with any other, is a miss and the pick is recomputed — a new draw re-picks
+// every strategy. npm run verify:data recomputes every table row's pick
+// cache-free through the shared spec assembly and fails on one that is not
+// what its rule produces for the next draw.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { CHANCE, evaluateStrategy, round2, WARMUP_DRAWS } from "./lib/league-eval.mjs";
-import { filterEra, nextDrawDateIso } from "./lib/analysis.mjs";
+import { CHANCE, evaluateStrategy, round2 } from "./lib/league-eval.mjs";
+import { assembleLeague } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
-import { memoisedPrepare } from "./lib/platform/context.mjs";
-import { BASE_FAMILIES, PHASE2_FAMILIES } from "./lib/families.mjs";
-import { buildCrossPanelContext } from "./lib/cross-panel-rules.mjs";
 import { CROSS_PANEL_PLAYBOOK } from "./lib/cross-panel-playbook.mjs";
-import { freezeBandRates } from "./lib/matchrate-rules.mjs";
-import { sequencePrepare } from "./lib/sequence-dynamics-rules.mjs";
 
 const DATA_DIR = fileURLToPath(new URL("../public/data/", import.meta.url));
 
@@ -48,12 +49,10 @@ const drawBytes = (draw) =>
 
 const main = async () => {
     const draws = JSON.parse(await readFile(`${DATA_DIR}draws.json`, "utf8"));
-    const era = filterEra(draws);
-    if (era.length < WARMUP_DRAWS + 12) throw new Error(`era too short after warm-up: ${era.length}`);
-    const foldStart = WARMUP_DRAWS;
-    const foldEnd = era.length;
-    const nextDrawNo = era[era.length - 1].draw + 1;
-    const nextTarget = { draw: nextDrawNo, date: nextDrawDateIso(era[era.length - 1].date) };
+    // The specs, fold window, next target and consensus vote come from the
+    // one assembly verify:data shares, so its fresh-pick gate recomputes a
+    // current pick through exactly what this build evaluates.
+    const { era, foldStart, foldEnd, nextDrawNo, nextTarget, env, baseSpecs, crossPanelSpecs, specs, baseSetHash, vote } = assembleLeague(draws);
     const expectedHits = CHANCE.expectedHitsPerLine;
 
     // Rolling prefix hashes: prefixes.get(n) = hash of every draw before n.
@@ -62,7 +61,12 @@ const main = async () => {
     for (const draw of draws) {
         prefixes.set(draw.draw, rolling = createHash("sha256").update(rolling + drawBytes(draw)).digest("hex").slice(0, 16));
     }
-    const archiveHash = prefixes.get(nextDrawNo);
+    // The current pick depends on EVERY archived draw, so its cache entry
+    // carries the rolling hash after the last one — never a prefix lookup on
+    // the next draw's number, which is not archived and so has no entry. An
+    // empty hash would validate nothing: refuse to cache against it.
+    const archiveHash = rolling;
+    if (!archiveHash) throw new Error("league cache: the whole-archive hash is empty — current picks cannot be cached");
 
     // Load the evaluation cache; any structural drift means a full recompute.
     let cache;
@@ -76,20 +80,6 @@ const main = async () => {
     let hits = 0;
     let misses = 0;
     let pickHits = 0;
-
-    // The desk and match-rate desks read the FULL archive — both ball pools —
-    // not just the 6/49 era. Their per-fold contexts are memoised per target
-    // draw; the skip-band table is frozen once on the first 400 archived
-    // draws, exactly as its document specifies.
-    const sorted = [...draws].sort((a, b) => a.draw - b.draw);
-    const boundaryDraw = era[0].draw;
-    freezeBandRates(sorted);
-    // The fold-invariant environment handed to every family prepare via
-    // evaluateStrategy's prepareEnv: the FULL sorted archive (both ball
-    // pools — the desk and match-rate desks read it) and the 6/49 era
-    // boundary. Family prepares memoise themselves; nothing here rebuilds
-    // per fold.
-    const env = { sorted, boundaryDraw };
 
     // Prize-hit events per strategy: every fold where the line won a prize
     // tier. onPick fires once per fold (cached folds included), so the events
@@ -107,83 +97,6 @@ const main = async () => {
         if (!list) prizeEvents.set(specId, (list = []));
         list.push({ d: drawNo, date: draw.date, g: group, p: pick });
     };
-
-    // Every spec derives from the family registry: one row tuple → one spec,
-    // with the family's own prepare (memoised inside the family module).
-    const specsOf = (family, prepare) =>
-        family.rows.map(([id, name, rowFamily, description]) => ({
-            id,
-            name,
-            family: rowFamily,
-            description,
-            rule: family.rules[id],
-            prepare,
-        }));
-    const baseSpecs = BASE_FAMILIES.flatMap((family) => specsOf(family, family.prepare));
-
-    // The phase-2 families read the league's own vote, so they run in a
-    // second phase: once every base rule has produced its line for a fold,
-    // the consensus for that fold is known and the contrarian strategies can
-    // fade it. Vote assembly lives here because it owns the phase-2 runtime
-    // state (the recorded base picks); a family only declares which vote
-    // context kind it wants.
-    const picksByDraw = new Map();
-    const voteMemo = new Map();
-    const votesFor = (drawNo) => {
-        let votes = voteMemo.get(drawNo);
-        if (!votes) {
-            votes = new Uint16Array(49);
-            for (const pick of picksByDraw.get(drawNo) ?? []) for (const n of pick) votes[n - 1] += 1;
-            voteMemo.set(drawNo, votes);
-        }
-        return votes;
-    };
-    const nowVotes = new Uint16Array(49);
-    const votePrepares = {
-        crossPanel: memoisedPrepare((prior, target) =>
-            buildCrossPanelContext(prior, target, target.draw === nextDrawNo ? nowVotes : votesFor(target.draw)),
-        ),
-        // fusionConsensus reads the sequence context AND the fold's league
-        // votes; the sequence family's shared memo supplies one build per draw.
-        fusion: memoisedPrepare((prior, target) => ({
-            seq: sequencePrepare(prior, target),
-            votes: target.draw === nextDrawNo ? nowVotes : votesFor(target.draw),
-        })),
-    };
-    const crossPanelSpecs = PHASE2_FAMILIES.flatMap((family) =>
-        specsOf(
-            family,
-            typeof family.votes === "function"
-                ? (prior, target, prepareEnv) => family.votes(prior, target, votesFor(target.draw), prepareEnv)
-                : votePrepares[family.votes],
-        ),
-    );
-
-    const specs = [...baseSpecs, ...crossPanelSpecs];
-    const ids = new Set(specs.map((s) => s.id));
-    if (ids.size !== specs.length) {
-        for (const s of specs) {
-            if (ids.has(s.id)) throw new Error(`duplicate strategy id: ${s.id}`);
-        }
-    }
-    // Two rows with the same name or the same description are the same rule
-    // written twice — verify:data fails on them, so catch it here first.
-    for (const field of ["name", "description"]) {
-        const seen = new Set();
-        for (const s of specs) {
-            if (seen.has(s[field])) throw new Error(`duplicate strategy ${field}: "${s[field]}" (${s.id})`);
-            seen.add(s[field]);
-        }
-    }
-    // The Phase-2 consensus rules read the base rules' fold lines, so their
-    // results depend on WHICH base rules exist. The base set's fingerprint
-    // scopes their cache entries: when a base rule is added or removed the
-    // hash changes and the Phase-2 folds recompute, while the base rules'
-    // own entries keep their exact keys and stay cache hits.
-    const baseSetHash = createHash("sha256")
-        .update(baseSpecs.map((s) => s.id).sort().join(","))
-        .digest("hex")
-        .slice(0, 8);
 
     const evaluate = (spec, onPick, scope = "") => {
         const key = (drawNo) => (scope ? `${spec.id}:${scope}:${drawNo}` : `${spec.id}:${drawNo}`);
@@ -230,17 +143,12 @@ const main = async () => {
         rows.push(
             evaluate(spec, (drawNo, pick) => {
                 collectEvent(spec.id, drawNo, pick);
-                let list = picksByDraw.get(drawNo);
-                if (!list) {
-                    list = [];
-                    picksByDraw.set(drawNo, list);
-                }
-                list.push(pick);
+                vote.recordFoldPick(drawNo, pick);
             }),
         );
     }
     // The current (next-draw) consensus uses every base rule's next pick.
-    for (const row of rows) for (const n of row.currentPick) nowVotes[n - 1] += 1;
+    for (const row of rows) vote.recordCurrentPick(row.currentPick);
 
     // Phase 2 — the cross-panel family, now that the vote is known. Their
     // cache entries live under the base-set fingerprint, so a change to the
@@ -430,7 +338,7 @@ const main = async () => {
         `\n${kept.length} strategies over ${foldEnd - foldStart} expanding walk-forward folds ` +
             `(chance: ${CHANCE.hitsPer100Draws} hits, ${CHANCE.twoPlusPer100Draws} draws with 2+, ${CHANCE.prizesPer100Draws} prizes per 100). ` +
             `${belowBaseline.length} rows below the chance baseline (quickpick — score ${baseline.score}, ${baseline.totalPrizes} prize folds) dropped. ` +
-            `Next draw ${nextDrawNo}. Cache: ${hits} fold hits / ${misses} misses, ${pickHits}/${kept.length} current picks reused.`,
+            `Next draw ${nextDrawNo}. Cache: ${hits} fold hits / ${misses} misses, ${pickHits}/${specs.length} current picks reused.`,
     );
 };
 
