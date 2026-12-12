@@ -203,7 +203,7 @@ export const INSIGHT_FUSION_STRATEGIES = [
 
 // Equipoise/Momentum are base rules sharing the sequence family's memoised
 // context; Consensus is phase-2 — it reads the fold's league votes and is
-// wired with the fusion vote prepare in league-build.mjs.
+// wired with the fusion vote prepare in scripts/lib/league-specs.mjs.
 export const INSIGHT_FUSION_FAMILY = defineFamily({
     rules: { fusionEquipoise: INSIGHT_FUSION_RULES.fusionEquipoise, fusionMomentum: INSIGHT_FUSION_RULES.fusionMomentum },
     rows: INSIGHT_FUSION_STRATEGIES.filter(([id]) => id !== "fusionConsensus"),

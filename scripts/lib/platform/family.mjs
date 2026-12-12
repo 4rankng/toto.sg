@@ -41,8 +41,8 @@ const fail = (detail) => {
  *           after every base family has produced its line; they cache under
  *           the base-set fingerprint (league-build.mjs).
  *   votes   required when phase is 2: "crossPanel" | "fusion" (the known
- *           vote-context kinds league-build assembles) or a custom
- *           (prior, target, votes, env) => prepared.
+ *           vote-context kinds scripts/lib/league-specs.mjs assembles) or a
+ *           custom (prior, target, votes, env) => prepared.
  */
 export function defineFamily({ rules, rows, prepare, phase = 1, votes = null } = {}) {
     if (!rules || typeof rules !== "object" || Array.isArray(rules)) fail("rules must be an object keyed by id");

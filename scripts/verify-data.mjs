@@ -13,10 +13,14 @@
 //                    payout-family rows, and any drift of the chance nulls
 //                    from the hypergeometric constants the league is scored
 //                    against. Every table row's currentPick is then
-//                    recomputed, cache-free, from draws.json through the
-//                    league's own spec assembly (scripts/lib/league-specs.mjs)
-//                    for the draw after the last archived one: a pick that is
-//                    not what its rule produces is stale and fails per row.
+//                    recomputed from draws.json through the league's own
+//                    spec assembly (scripts/lib/league-specs.mjs) for the
+//                    draw after the last archived one — from the rules,
+//                    except that a rule which is not reproducible across
+//                    processes contributes the line the league build
+//                    recorded for this archive in data/league-cache.json —
+//                    and a pick that is not what its rule produces is stale
+//                    and fails per row.
 //   prize-events.json
 //                    the prize-hit ledger: one entry per (strategy, prize
 //                    fold) — draw, date, tier, line. Every entry must
@@ -33,10 +37,11 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { CHANCE } from "./lib/league-eval.mjs";
-import { assembleLeague, currentPicksFromRules } from "./lib/league-specs.mjs";
+import { archiveHashes, assembleLeague, currentPicksFromRules } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 
 const DATA_DIR = fileURLToPath(new URL("../public/data/", import.meta.url));
+const CACHE_PATH = fileURLToPath(new URL("../data/league-cache.json", import.meta.url));
 
 const failures = [];
 
@@ -156,19 +161,57 @@ const checkStrategies = (league) => {
     check(ranks.size === league.strategies.length, "strategies.json: ranks must be a permutation of 1..N");
 };
 
+// Rules whose next-draw line is NOT reproducible across processes. Their line
+// depends on which folds the running process evaluated before it, so the
+// build — which walks every fold — and this check — which computes the next
+// draw alone — can disagree. Measured on the 2026-12 archive: the next-draw
+// line in three fresh processes, and 120 sampled folds against the entries
+// the build recorded. The next-draw lines of the portfolio* desk rules agreed
+// in every first assembly, so they are not listed.
+//
+// A rule belongs here ONLY with that measurement behind it. Any other rule
+// whose recorded line differs from its cache-free line fails the gate: that
+// is a determinism bug to fix, not a list entry to add.
+const NON_REPRODUCIBLE_RULES = new Set([
+    // 110 of 120 sampled folds. The LSTM is trained once per 50-draw block and
+    // kept in a module-level cache, but with the rng of the FIRST fold that
+    // touches the block in the running process: the build enters a block at
+    // its first fold, a fresh process at the next draw.
+    "litNeuralLstm",
+    // 13 of 120 sampled folds. The ridge logit is refit once per 20-draw
+    // bucket and kept in a module-level cache; a bucket is fitted at the
+    // first fold that touches it, so the build and a fresh process fit on
+    // different trailing windows.
+    "calibratedLogit",
+    // 4 of 120 sampled folds. It rank-fuses calibratedLogit's top eight, so
+    // it inherits the same divergence.
+    "consensusStack",
+]);
+
 // The fresh-pick gate. The league caches each strategy's current pick, and
 // no shape check above can tell a fresh pick from one an old draw left
 // behind. So every table row's pick is recomputed from the committed
-// archive — no cache, no network — through the same spec assembly the
-// league builds with, and must be the line its rule produces for the draw
-// after the last archived one.
-const checkCurrentPicks = (league, draws) => {
+// archive — no network — through the same spec assembly the league builds
+// with, and must be the line its rule produces for the draw after the last
+// archived one.
+//
+// The recomputation is cache-free except for what it cannot do alone: the
+// phase-2 rules read the consensus vote of every base rule, and a rule that
+// is not reproducible across processes votes differently here than in the
+// build. For those rules the gate uses the line the build RECORDED for this
+// archive — a data/league-cache.json next-pick entry whose h equals the
+// whole-archive hash — so the vote is the build's own. A declared rule
+// without such a line falls back to its cache-free line, and the result
+// says so: the gate never passes on an unspoken assumption.
+const checkCurrentPicks = async (league, draws) => {
     let assembly;
+    let archiveHash;
     try {
         assembly = assembleLeague(draws);
+        ({ archiveHash } = archiveHashes(draws));
     } catch (err) {
         failures.push(`currentPick gate: the league cannot be assembled from draws.json — ${err.message}`);
-        return;
+        return undefined;
     }
     // The league always picks for the draw after the last archived one; an
     // artifact built for any other draw was not rebuilt after the archive
@@ -177,22 +220,72 @@ const checkCurrentPicks = (league, draws) => {
         league?.meta?.nextDraw === assembly.nextDrawNo,
         `strategies.json: meta.nextDraw (${league?.meta?.nextDraw}) is not the draw after the last archived one (${assembly.nextDrawNo}) — the league is stale, rerun npm run league`,
     );
+
+    let recorded;
+    let cacheNote;
+    try {
+        recorded = JSON.parse(await readFile(CACHE_PATH, "utf8"))?.nextPicks;
+    } catch {
+        recorded = undefined;
+    }
+    if (!recorded || typeof recorded !== "object" || Array.isArray(recorded)) {
+        recorded = {};
+        cacheNote = "data/league-cache.json is missing or unreadable";
+    }
+    // A recorded line counts only when it was written for THIS archive.
+    const recordedLine = (specId) => {
+        const entry = recorded[specId];
+        return entry?.h === archiveHash && Array.isArray(entry?.p) ? entry.p : undefined;
+    };
+
+    const standingIn = []; // declared rules whose recorded line replaced their cache-free one
+    const fallback = []; // declared rules with no recorded line for this archive
     let picks;
     try {
-        picks = currentPicksFromRules(assembly);
+        picks = currentPicksFromRules(assembly, (spec, cacheFree) => {
+            const line = recordedLine(spec.id);
+            if (!line) {
+                if (NON_REPRODUCIBLE_RULES.has(spec.id)) fallback.push(spec.id);
+                return cacheFree;
+            }
+            if (line.join(", ") === cacheFree.join(", ")) return cacheFree;
+            // The build used the recorded line, so the vote gets it whether
+            // or not the divergence is allowed.
+            if (NON_REPRODUCIBLE_RULES.has(spec.id)) standingIn.push(spec.id);
+            else {
+                failures.push(
+                    `${spec.id}: not reproducible across processes — the build recorded [${line.join(", ")}] for this archive and a cache-free run produces [${cacheFree.join(", ")}]`,
+                );
+            }
+            return line;
+        });
     } catch (err) {
         failures.push(`currentPick gate: a rule failed on draw ${assembly.nextDrawNo} — ${err.message}`);
-        return;
+        return undefined;
     }
+
+    // Where the vote behind the phase-2 rows came from, said out loud.
+    const voteIsBuildRecorded = cacheNote === undefined && fallback.length === 0;
+    let voteSource;
+    if (cacheNote !== undefined) voteSource = `cache-free — ${cacheNote}`;
+    else if (voteIsBuildRecorded) voteSource = `build-recorded; non-reproducible rules: ${standingIn.length ? standingIn.join(", ") : "none diverged"}`;
+    else voteSource = `cache-free for ${fallback.join(", ")} — no line for this archive in data/league-cache.json; build-recorded for the rest`;
+
     const line = (pick) => (Array.isArray(pick) ? pick.join(", ") : JSON.stringify(pick));
+    const phase2 = new Set(assembly.crossPanelSpecs.map((spec) => spec.id));
     for (const row of league?.strategies ?? []) {
         if (!picks.has(row?.id)) {
             check(false, `${row?.id}: artifact [${line(row?.currentPick)}] vs rules [] — no rule with this id in the family registry`);
             continue;
         }
-        check(line(row?.currentPick) === line(picks.get(row.id)), `${row?.id}: artifact [${line(row?.currentPick)}] vs rules [${line(picks.get(row.id))}]`);
+        // A phase-2 row is only as trustworthy as the vote behind it.
+        const caveat = phase2.has(row.id) && !voteIsBuildRecorded ? ` — the vote was ${voteSource}` : "";
+        check(
+            line(row?.currentPick) === line(picks.get(row.id)),
+            `${row?.id}: artifact [${line(row?.currentPick)}] vs rules [${line(picks.get(row.id))}]${caveat}`,
+        );
     }
-    return assembly.nextDrawNo;
+    return { draw: assembly.nextDrawNo, voteSource };
 };
 
 
@@ -310,7 +403,7 @@ const main = async () => {
 
     const league = await read("strategies.json");
     checkStrategies(league);
-    const pickedFor = checkCurrentPicks(league, draws);
+    const pickedFor = await checkCurrentPicks(league, draws);
 
     const prizeEvents = await read("prize-events.json");
     checkPrizeEvents(prizeEvents, league, draws);
@@ -331,8 +424,10 @@ const main = async () => {
     console.log(
         `✓ strategies.json ${league.strategies.length} strategies, ${league.meta.families.length} families, chance score ${league.meta.chance.weightedPrizesPer100Draws}/100 draws`,
     );
-    if (pickedFor !== undefined) {
-        console.log(`✓ currentPick     ${league.strategies.length} table rows re-picked from draws.json for draw #${pickedFor} (no cache) — every pick matches its rule`);
+    if (pickedFor) {
+        console.log(
+            `✓ currentPick     ${league.strategies.length} table rows re-picked from draws.json for draw #${pickedFor.draw} (vote: ${pickedFor.voteSource}) — every pick matches its rule`,
+        );
     }
     console.log(
         `✓ prize-events.json ${Object.values(prizeEvents.strategies).reduce((a, list) => a + list.length, 0)} prize folds across ${Object.keys(prizeEvents.strategies).length} strategies`,

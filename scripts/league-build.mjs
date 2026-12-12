@@ -20,21 +20,24 @@
 // A fold's result depends only on the draws strictly before it, so a cached
 // (strategy, draw) entry stays valid while that history prefix is unchanged.
 // Every draw gets a rolling SHA-256 prefix hash; an entry is reused only when
-// its recorded prefix hash matches. A new draw appends one fold and recomputes
-// nothing else; an edit anywhere in the archive invalidates exactly the folds
-// whose prefix changed. The current pick depends on the whole archive, so it
-// is cached against the rolling hash after the LAST ARCHIVED draw, and reused
-// only when its recorded hash equals that one. The next draw is never
-// archived and has no prefix hash of its own: an entry without a hash, or
-// with any other, is a miss and the pick is recomputed — a new draw re-picks
-// every strategy. npm run verify:data recomputes every table row's pick
-// cache-free through the shared spec assembly and fails on one that is not
-// what its rule produces for the next draw.
-import { createHash } from "node:crypto";
+// its recorded prefix hash matches the prefix map as it was LOADED — never
+// the map this run writes, which the first rule to recompute a fold updates.
+// A new draw appends one fold and recomputes nothing else; an edit anywhere
+// in the archive invalidates exactly the folds whose prefix changed, for
+// every rule. The current pick depends on the whole archive, so it is cached
+// against the rolling hash after the LAST ARCHIVED draw, and reused only when
+// its recorded hash equals that one. The next draw is never archived and has
+// no prefix hash of its own: an entry without a hash, or with any other, is a
+// miss and the pick is recomputed — a new draw re-picks every strategy.
+// npm run verify:data recomputes every table row's pick through the shared
+// spec assembly — from the rules, except that a rule which is not
+// reproducible across processes contributes the line this build recorded for
+// the archive — and fails on a pick that is not what its rule produces for
+// the next draw.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { CHANCE, evaluateStrategy, round2 } from "./lib/league-eval.mjs";
-import { assembleLeague } from "./lib/league-specs.mjs";
+import { archiveHashes, assembleLeague } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 import { CROSS_PANEL_PLAYBOOK } from "./lib/cross-panel-playbook.mjs";
 
@@ -42,10 +45,6 @@ const DATA_DIR = fileURLToPath(new URL("../public/data/", import.meta.url));
 
 const CACHE_PATH = fileURLToPath(new URL("../data/league-cache.json", import.meta.url));
 const CACHE_VERSION = 1;
-
-/** Stable serialization of one draw — the unit the rolling prefix hash covers. */
-const drawBytes = (draw) =>
-    JSON.stringify([draw.draw, draw.date, draw.numbers, draw.additional ?? null, draw.prizes ?? null]);
 
 const main = async () => {
     const draws = JSON.parse(await readFile(`${DATA_DIR}draws.json`, "utf8"));
@@ -55,18 +54,12 @@ const main = async () => {
     const { era, foldStart, foldEnd, nextDrawNo, nextTarget, env, baseSpecs, crossPanelSpecs, specs, baseSetHash, vote } = assembleLeague(draws);
     const expectedHits = CHANCE.expectedHitsPerLine;
 
-    // Rolling prefix hashes: prefixes.get(n) = hash of every draw before n.
-    const prefixes = new Map();
-    let rolling = "";
-    for (const draw of draws) {
-        prefixes.set(draw.draw, rolling = createHash("sha256").update(rolling + drawBytes(draw)).digest("hex").slice(0, 16));
-    }
+    // The rolling hashes of the archive — prefixes.get(n) is the hash of
+    // every draw before n — come from the one derivation verify:data shares.
     // The current pick depends on EVERY archived draw, so its cache entry
-    // carries the rolling hash after the last one — never a prefix lookup on
-    // the next draw's number, which is not archived and so has no entry. An
-    // empty hash would validate nothing: refuse to cache against it.
-    const archiveHash = rolling;
-    if (!archiveHash) throw new Error("league cache: the whole-archive hash is empty — current picks cannot be cached");
+    // carries the hash after the last one — never a prefix lookup on the
+    // next draw's number, which is not archived and so has no entry.
+    const { prefixes, archiveHash } = archiveHashes(draws);
 
     // Load the evaluation cache; any structural drift means a full recompute.
     let cache;
@@ -77,6 +70,12 @@ const main = async () => {
         cache = null;
     }
     if (!cache) cache = { version: CACHE_VERSION, prefixes: {}, entries: {}, nextPicks: {} };
+    // A fold entry is validated against the prefix hashes as they were
+    // LOADED. The first rule to recompute a fold records the fold's new
+    // prefix in the map being written; had the other rules checked that map,
+    // their entries — computed under the old prefix — would pass.
+    const storedPrefixes = cache.prefixes;
+    cache.prefixes = { ...storedPrefixes };
     let hits = 0;
     let misses = 0;
     let pickHits = 0;
@@ -105,7 +104,7 @@ const main = async () => {
         const foldCache = {
             get: (drawNo) => {
                 const entry = cache.entries[key(drawNo)];
-                if (!entry || cache.prefixes[prefixKey(drawNo)] !== prefixes.get(drawNo)) return undefined;
+                if (!entry || storedPrefixes[prefixKey(drawNo)] !== prefixes.get(drawNo)) return undefined;
                 hits += 1;
                 return entry;
             },

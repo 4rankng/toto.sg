@@ -11,8 +11,9 @@
 //     fitness = plain Σ ensemble score; best-seen line returned.
 //   * metaVote is a SECOND-PHASE spec: it reads the league's own fold-line
 //     vote from the cross-panel context (ctx.votes) and is wired with
-//     crossPanelPrepare in scripts/league-build.mjs, not with the catalog
-//     prepare. Ties resolve to the lower ball; the no-recycle mask applies.
+//     crossPanelPrepare in scripts/lib/league-specs.mjs, not with the
+//     catalog prepare. Ties resolve to the lower ball; the no-recycle mask
+//     applies.
 import { RANGE49, lineSum, sortAsc, sampleK } from "./cross-panel-stats.mjs";
 import { catalogPrepare, ensFill, ensTop, ensembleScore, nameOf, signalLine } from "./catalog-signal-rules.mjs";
 import { defineFamily } from "./platform/family.mjs";
@@ -172,8 +173,8 @@ export const CATALOG_ML_ROWS = tuples([
 /**
  * metaVote is a SECOND-PHASE row: it reads the league's own fold-line vote
  * from the cross-panel context (ctx.votes), so it is declared as its own
- * phase-2 family and wired with the vote prepare in league-build.mjs, not
- * with the catalog prepare.
+ * phase-2 family and wired with the vote prepare in
+ * scripts/lib/league-specs.mjs, not with the catalog prepare.
  */
 export const META_VOTE_STRATEGIES = CATALOG_ML_ROWS.filter(([id]) => id === META_VOTE_ID);
 

@@ -20,8 +20,9 @@
 //
 // scripts/league-build.mjs (the build) and scripts/verify-data.mjs (the
 // fresh-pick gate) both import this module, so the gate recomputes a current
-// pick through exactly the specs the build evaluates. Nothing here reads or
-// writes the evaluation cache, an artifact, or the network.
+// pick through exactly the specs the build evaluates, and both derive the
+// archive's rolling hashes from the one function here. Nothing in this module
+// reads or writes the evaluation cache, an artifact, or the network.
 import { createHash } from "node:crypto";
 import { WARMUP_DRAWS, generateLine } from "./league-eval.mjs";
 import { filterEra, nextDrawDateIso } from "./analysis.mjs";
@@ -30,6 +31,32 @@ import { BASE_FAMILIES, PHASE2_FAMILIES } from "./families.mjs";
 import { buildCrossPanelContext } from "./cross-panel-rules.mjs";
 import { freezeBandRates } from "./matchrate-rules.mjs";
 import { sequencePrepare } from "./sequence-dynamics-rules.mjs";
+
+/** Stable serialization of one draw — the unit the rolling prefix hash covers. */
+const drawBytes = (draw) => JSON.stringify([draw.draw, draw.date, draw.numbers, draw.additional ?? null, draw.prizes ?? null]);
+
+/**
+ * The rolling SHA-256 hashes of the archive, in file order — the one
+ * derivation of both, shared by the build and the gate:
+ *
+ *   prefixes.get(n)  hash of every draw before n. A fold's result depends
+ *                    only on the draws before it, so the fold cache validates
+ *                    a (strategy, draw) entry against this.
+ *   archiveHash      hash after the LAST archived draw. The current pick
+ *                    depends on every draw, so its cache entry carries this.
+ *
+ * Throws on an empty archive: a hash that validates nothing must never reach
+ * the cache.
+ */
+export const archiveHashes = (draws) => {
+    const prefixes = new Map();
+    let rolling = "";
+    for (const draw of draws) {
+        prefixes.set(draw.draw, (rolling = createHash("sha256").update(rolling + drawBytes(draw)).digest("hex").slice(0, 16)));
+    }
+    if (!rolling) throw new Error("league cache: the whole-archive hash is empty — current picks cannot be cached");
+    return { prefixes, archiveHash: rolling };
+};
 
 /**
  * Assemble the league from the FULL draw archive (both ball pools), exactly
@@ -194,11 +221,19 @@ export const currentPickFromRules = (spec, assembly) =>
  * Every rule's next-draw line, computed from the archive alone — the base
  * league first (its lines are the current consensus the phase-2 rules
  * read), then the phase-2 rules. Returns a Map of spec id → pick.
+ *
+ * `lineFor(spec, cacheFreePick)` may return the line a base rule stands for
+ * instead of its cache-free one. verify:data uses it to put the line the
+ * build recorded back into the vote for a rule that is not reproducible
+ * across processes, so the phase-2 rules read the vote the build read. Every
+ * base rule's cache-free line is still computed first, in the build's order:
+ * some rules keep per-process state and would answer differently otherwise.
  */
-export const currentPicksFromRules = (assembly) => {
+export const currentPicksFromRules = (assembly, lineFor) => {
     const picks = new Map();
     for (const spec of assembly.baseSpecs) {
-        const pick = currentPickFromRules(spec, assembly);
+        const cacheFree = currentPickFromRules(spec, assembly);
+        const pick = lineFor ? lineFor(spec, cacheFree) : cacheFree;
         picks.set(spec.id, pick);
         assembly.vote.recordCurrentPick(pick);
     }
