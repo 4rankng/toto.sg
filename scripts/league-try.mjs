@@ -8,8 +8,9 @@
 // the acceptance tool AGENTS.md §5 asks for before adding a constraint.
 //
 // READ-ONLY: this tool never reads or writes data/league-cache.json and never
-// writes any artifact. It reuses the exact evaluation path of the build
-// (evaluateStrategy over the era, family prepares, env) with no caches.
+// writes any artifact. It takes the specs from the build's own assembly
+// (assembleLeague) and reuses its exact evaluation path (evaluateStrategy
+// over the era, family prepares, env) with no caches.
 //
 // COST NOTE (--help): a PHASE-2 target (crossPanel, metaVote, fusionConsensus)
 // reads the base league's assembled fold votes, so its trial first evaluates
@@ -17,12 +18,7 @@
 // before the requested rule runs. Same for --family runs over many rules.
 import { readFile } from "node:fs/promises";
 import { CHANCE, evaluateStrategy, WARMUP_DRAWS } from "./lib/league-eval.mjs";
-import { filterEra, nextDrawDateIso } from "./lib/analysis.mjs";
-import { BASE_FAMILIES, PHASE2_FAMILIES } from "./lib/families.mjs";
-import { buildCrossPanelContext } from "./lib/cross-panel-rules.mjs";
-import { freezeBandRates } from "./lib/matchrate-rules.mjs";
-import { sequencePrepare } from "./lib/sequence-dynamics-rules.mjs";
-import { memoisedPrepare } from "./lib/platform/context.mjs";
+import { assembleLeague } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 
 const USAGE = `league:try — trial a league strategy read-only over trailing folds
@@ -85,51 +81,32 @@ const main = async () => {
     }
 
     const draws = JSON.parse(await readFile(new URL("../public/data/draws.json", import.meta.url), "utf8"));
-    const era = filterEra(draws);
-    const maxFolds = era.length - WARMUP_DRAWS;
+    // One assembly for the build, verify:data and this trial: the 6/49 era,
+    // the league's fold window, the fold-invariant env and every spec — the
+    // phase-2 prepares included, which read the league's own per-ball vote.
+    const { era, foldStart: leagueFoldStart, foldEnd, nextDrawNo, nextTarget, env, baseSpecs, crossPanelSpecs, specs, vote } = assembleLeague(draws);
+    // The trial grades only the trailing `folds` of that window.
+    const maxFolds = foldEnd - leagueFoldStart;
     const folds = Math.max(1, Math.min(args.folds, maxFolds));
-    const foldStart = era.length - folds;
-    const foldEnd = era.length;
-    const nextDrawNo = era[era.length - 1].draw + 1;
-    const nextTarget = { draw: nextDrawNo, date: nextDrawDateIso(era[era.length - 1].date) };
+    const foldStart = foldEnd - folds;
     const expectedHits = CHANCE.expectedHitsPerLine;
-
-    // Exactly the build's fold-invariant environment: the full sorted archive
-    // (desk/matchrate read both eras) and the era boundary, with the
-    // skip-band table frozen once on the first 400 archived draws.
-    const sorted = [...draws].sort((a, b) => a.draw - b.draw);
-    const boundaryDraw = era[0].draw;
-    freezeBandRates(sorted);
-    const env = { sorted, boundaryDraw };
-
-    const allFamilies = [...BASE_FAMILIES, ...PHASE2_FAMILIES];
-    const specsOf = (family, prepare) =>
-        family.rows.map(([id, name, rowFamily, description]) => ({
-            id,
-            name,
-            family: rowFamily,
-            description,
-            rule: family.rules[id],
-            prepare,
-            phase: family.phase,
-        }));
+    const phaseTwo = new Set(crossPanelSpecs.map((spec) => spec.id));
 
     // Which specs to trial.
     let targets;
     let listed = "";
     if (args.ruleId) {
-        const spec = allFamilies.flatMap((f) => specsOf(f, f.prepare)).find((s) => s.id === args.ruleId);
+        const spec = specs.find((s) => s.id === args.ruleId);
         if (!spec) {
-            const ids = allFamilies.flatMap((f) => f.ids);
-            console.error(`unknown rule id: "${args.ruleId}"\n\navailable ids:\n${ids.join(", ")}`);
+            console.error(`unknown rule id: "${args.ruleId}"\n\navailable ids:\n${specs.map((s) => s.id).join(", ")}`);
             process.exit(1);
         }
         targets = [spec];
         listed = spec.id;
     } else {
-        targets = allFamilies.flatMap((f) => specsOf(f, f.prepare)).filter((s) => s.family.toLowerCase() === args.family.toLowerCase());
+        targets = specs.filter((s) => s.family.toLowerCase() === args.family.toLowerCase());
         if (targets.length === 0) {
-            const families = [...new Set(allFamilies.flatMap((f) => f.rows.map((r) => r[2])))].sort();
+            const families = [...new Set(specs.map((s) => s.family))].sort();
             console.error(`no rules with display family "${args.family}"\n\navailable display families:\n${families.join(", ")}`);
             process.exit(1);
         }
@@ -137,56 +114,21 @@ const main = async () => {
     }
 
     // Phase-2 targets need the base league's votes over the window: run every
-    // base spec once (no caches), record picks, then assemble votes exactly as
-    // the build does. Base-only runs skip this pass entirely.
-    const needsVotes = targets.some((t) => t.phase === 2);
-    const picksByDraw = new Map();
-    const voteMemo = new Map();
-    const votesFor = (drawNo) => {
-        let votes = voteMemo.get(drawNo);
-        if (!votes) {
-            votes = new Uint16Array(49);
-            for (const pick of picksByDraw.get(drawNo) ?? []) for (const n of pick) votes[n - 1] += 1;
-            voteMemo.set(drawNo, votes);
-        }
-        return votes;
-    };
-    const nowVotes = new Uint16Array(49);
-    if (needsVotes) {
+    // base spec once (no caches), record its lines through the assembly's
+    // vote, and the phase-2 prepares then read it exactly as the build's do.
+    // Base-only runs skip this pass entirely.
+    if (targets.some((spec) => phaseTwo.has(spec.id))) {
         process.stderr.write(`assembling base-league votes over ${folds} folds (every base rule evaluated; read-only)…\n`);
-        const baseSpecs = BASE_FAMILIES.flatMap((f) => specsOf(f, f.prepare));
         for (const spec of baseSpecs) {
             evaluateStrategy(spec, era, foldStart, foldEnd, expectedHits, {
                 prepare: spec.prepare,
                 prepareEnv: env,
                 nextTarget,
-                onPick: (drawNo, pick) => {
-                    let list = picksByDraw.get(drawNo);
-                    if (!list) picksByDraw.set(drawNo, (list = []));
-                    list.push(pick);
-                },
-                onCurrentPick: (pick) => {
-                    for (const n of pick) nowVotes[n - 1] += 1;
-                },
+                onPick: (drawNo, pick) => vote.recordFoldPick(drawNo, pick),
+                onCurrentPick: (pick) => vote.recordCurrentPick(pick),
             });
         }
     }
-    const votePrepares = {
-        crossPanel: memoisedPrepare((prior, target) =>
-            buildCrossPanelContext(prior, target, target.draw === nextDrawNo ? nowVotes : votesFor(target.draw)),
-        ),
-        fusion: memoisedPrepare((prior, target) => ({
-            seq: sequencePrepare(prior, target),
-            votes: target.draw === nextDrawNo ? nowVotes : votesFor(target.draw),
-        })),
-    };
-    const prepareOf = (spec) => {
-        if (spec.phase !== 2) return spec.prepare;
-        const family = PHASE2_FAMILIES.find((f) => f.ids.includes(spec.id));
-        return typeof family.votes === "function"
-            ? (prior, target, prepareEnv) => family.votes(prior, target, votesFor(target.draw), prepareEnv)
-            : votePrepares[family.votes];
-    };
 
     console.log(`league:try — ${listed} · ${folds} trailing folds (draws ${era[foldStart].draw}..${era[foldEnd - 1].draw}) · next draw ${nextDrawNo}\n`);
 
@@ -197,7 +139,7 @@ const main = async () => {
         const { wrapped, attempts } = instrument(spec.rule);
         const perFold = [];
         const row = evaluateStrategy({ ...spec, rule: wrapped }, era, foldStart, foldEnd, expectedHits, {
-            prepare: prepareOf(spec),
+            prepare: spec.prepare,
             prepareEnv: env,
             nextTarget,
             onPick: (drawNo, pick) => {
@@ -207,7 +149,7 @@ const main = async () => {
         });
         const stats = attemptStats(attempts, [...drawNos, nextDrawNo]);
         const t = row.tierCounts;
-        console.log(`${spec.id}  (${spec.name} · ${spec.family}${spec.phase === 2 ? " · phase-2" : ""})`);
+        console.log(`${spec.id}  (${spec.name} · ${spec.family}${phaseTwo.has(spec.id) ? " · phase-2" : ""})`);
         console.log(
             `  totalHits ${row.totalHits} · mean ${row.meanHits}/fold (chance ${CHANCE.expectedHitsPerLine}) · z ${row.zScore}`,
         );
