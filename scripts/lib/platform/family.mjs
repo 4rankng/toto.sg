@@ -39,7 +39,9 @@ const fail = (detail) => {
  *           memoisedPrepare when it is expensive).
  *   phase   1 | 2. Phase 2 rules read the base league's fold votes and run
  *           after every base family has produced its line; they cache under
- *           the base-set fingerprint (league-build.mjs).
+ *           the base-set fingerprint (`baseSetHash`, derived in
+ *           scripts/lib/league-specs.mjs; the build scopes their cache keys
+ *           with it).
  *   votes   required when phase is 2: "crossPanel" | "fusion" (the known
  *           vote-context kinds scripts/lib/league-specs.mjs assembles) or a
  *           custom (prior, target, votes, env) => prepared.

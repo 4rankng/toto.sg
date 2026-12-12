@@ -39,9 +39,12 @@ const drawBytes = (draw) => JSON.stringify([draw.draw, draw.date, draw.numbers, 
  * The rolling SHA-256 hashes of the archive, in file order — the one
  * derivation of both, shared by the build and the gate:
  *
- *   prefixes.get(n)  hash of every draw before n. A fold's result depends
- *                    only on the draws before it, so the fold cache validates
- *                    a (strategy, draw) entry against this.
+ *   prefixes.get(n)  hash of every draw THROUGH n, n itself included. That is
+ *                    deliberate and load-bearing: a fold entry stores the
+ *                    grade against draw n (matched count, prize group), so a
+ *                    correction to n's own numbers must invalidate it. Never
+ *                    "fix" this to exclude n — the fold cache validates a
+ *                    (strategy, draw) entry against this hash.
  *   archiveHash      hash after the LAST archived draw. The current pick
  *                    depends on every draw, so its cache entry carries this.
  *
