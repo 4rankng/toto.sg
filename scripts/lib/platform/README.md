@@ -1,8 +1,9 @@
 # The strategy platform — author guide
 
-Everything you need to add a strategy family or a single rule to the league
-without touching `scripts/league-build.mjs`. The league contract first, the
-SDK tour second, the paved-road checklist third.
+Everything you need to add a strategy family or a single rule to the league.
+Adding a family touches the family registry `scripts/lib/families.mjs` and
+the family's own module — never `scripts/league-build.mjs`. The league
+contract first, the SDK tour second, the paved-road checklist third.
 
 ## The league contract
 

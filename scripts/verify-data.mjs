@@ -6,7 +6,7 @@
 //
 //   draws.json       array of draws, ascending ids and dates, 6 unique
 //                    numbers 1-49, additional never among them
-//   analysis.json    17 analysis sections over the 6/49 era
+//   analysis.json    16 analysis sections over the 6/49 era
 //   strategies.json  the strategy league: meta block + ranked strategies.
 //                    Fails on duplicate ids / names / descriptions, missing
 //                    metric fields (recent12, score, twoPlusDraws, …),

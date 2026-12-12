@@ -4,7 +4,8 @@
 // builder that writes public/data/strategies.json.
 //
 // Semantics:
-//   * FOLDS = 100 walk-forward folds over the 6/49 era, oldest first. A rule
+//   * FOLDS every 6/49-era draw after the 50-draw warm-up (WARMUP_DRAWS) is
+//     one expanding-window walk-forward fold, oldest first. A rule
 //     regenerates its line for every fold using only draws that precede it;
 //     the rng is seeded per (strategy id, draw number), so reruns are
 //     byte-identical apart from meta.generatedAt.
@@ -50,8 +51,10 @@ export const CHANCE = {
     prizesPer100Draws: Math.round((1 - pExactly(0) - pExactly(1) - pExactly(2)) * 10000) / 100, // 1.86
     // Prize points — the score itself: each prize draw earns its tier's
     // weight on the fixed ladder G7=1, G6=2, G5=3, G4=4, G3=5, G2=8, G1=13
-    // (owner-specified scoring system, 2026-11-12). The additional ball
-    // never changes the tier: G2 weighs like G3, G6 like G7. Chance null =
+    // (owner-specified scoring system, 2026-11-12). The additional number
+    // selects the tier, and the tiers weigh differently (TIER_WEIGHTS): five
+    // main numbers with the additional is G2 (8), without it G3 (5); three
+    // with the additional is G6 (2), without it G7 (1). Chance null =
     // Σ P(tier)·weight(tier) ≈ 2.11 per 100 draws.
     weightedPrizesPer100Draws:
         Math.round(
@@ -151,7 +154,7 @@ export function generateLine(id, rule, prior, target, prepared) {
  * the fourth argument handed to the rule (computed once per fold, never per
  * attempt); it receives `(prior, target, prepareEnv)`, where `prepareEnv` is
  * caller-supplied fold-invariant context (the full sorted archive and the
- * era boundary — see league-build.mjs).
+ * era boundary, built by `assembleLeague` in league-specs.mjs).
  *
  * `foldCache`/{get,set} lets the builder reuse a persisted (strategy, draw)
  * evaluation — pick, matched count, prize group and share — so reruns never

@@ -55,7 +55,9 @@ const main = async () => {
     const expectedHits = CHANCE.expectedHitsPerLine;
 
     // The rolling hashes of the archive — prefixes.get(n) is the hash of
-    // every draw before n — come from the one derivation verify:data shares.
+    // every draw THROUGH n, n itself included, because a fold entry stores
+    // the grade against draw n — come from the one derivation verify:data
+    // shares.
     // The current pick depends on EVERY archived draw, so its cache entry
     // carries the hash after the last one — never a prefix lookup on the
     // next draw's number, which is not archived and so has no entry.
