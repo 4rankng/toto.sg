@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T10:46:43.647Z",
+  "generatedAt": "2026-12-12T10:51:07.142Z",
   "coverage": {
     "firstDraw": 2995,
     "lastDraw": 4242,
@@ -857,7 +857,7 @@
       "maxJackpot": 12827485
     },
     "2026": {
-      "wins": 82,
+      "wins": 83,
       "maxJackpot": 12813283
     }
   }
