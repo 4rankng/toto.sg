@@ -2,18 +2,18 @@
 
 Unofficial Singapore TOTO statistics: the latest result, the full draw archive, number stats, a ranked strategy league scored against random picks, and a 7×7 heat board with a System 6/7/8 play slip.
 
-Pure static Vite SPA + precomputed JSON. All heavy computation (parsing, analysis, league scoring) runs offline; the client only renders. The deployed container runs a tiny zero-dep Node server (`server.mjs`) that serves the SPA and one live endpoint, `/api/latest`, which keeps the "latest result" panel fresh between rebuilds.
+Pure static Vite SPA + precomputed JSON. All heavy computation (parsing, analysis, league scoring) runs offline; the client only renders. The deployed container runs a tiny zero-dep Node server (`server.mjs`) that serves the SPA and one live endpoint, `/api/latest`, which keeps the latest draw's number, date and balls fresh on the home page between rebuilds.
 
 ## The four surfaces
 
 | Route         | Surface | What it is                                                                                                 |
 | ------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| `/`           | Monitor | Latest draw with prize table, next-draw countdown & regime briefing strip, top strategies, 6-lens `NumberBoard` (All time, Last 50, 10-Draw Surge, Skip/Due, RSI-14, Bot Votes), and System 6/7/8 play slip with live `TicketXRay` combinatorial backtester |
-| `/history`    | Explore | Searchable, paginated archive of every draw with regime filters, expanded draw anatomy (cage metrics, carry-over lag), and "Load in Play Slip →" |
+| `/`           | Monitor | Latest draw (number, date and its six numbers marked on the board), next-draw countdown, top strategies, 6-lens `NumberBoard` (All time, Last 50, 10-Draw Surge, Skip/Due, RSI-14, Bot Votes), and System 6/7/8 play slip |
+| `/history`    | Explore | Searchable, paginated archive of every draw with regime filters, expanded draw anatomy (cage metrics, carry-over lag) |
 | `/insights`   | Learn   | 128 panels across 11 galleries: the numbers, correlations & lag, the lines, folklore & sequences, the cage, indicators & oscillators (RSI, MACD, Bollinger, Hurst, Entropy, CUSUM, Kaplan-Meier), Togel, Mark Six & almanac, forensics & randomness, sequence blueprint & covering, order geometry & additive structure (Mahalanobis order statistics, gap curvature, Sidon sumsets, playslip MST, coprimality, cyclic Z49 arcs, recursive sets), and sequence dynamics & point processes (Wasserstein transport, Lempel-Ziv complexity, spectral periodograms, Hawkes intensity, recurrence quantification, union depletion, permutation entropy, Jensen-Shannon turnover) — with viewport-lazy section mounting |
-| `/strategies` | Compare | 329-strategy league across 25 families with search, type filter, sorting (Score, Prizes), current pick X-Ray diagnostics, chance nulls beside every metric, "Load in Play Slip →", and the cross-panel showcase: the ten multi-panel selection rules, the Insights panels behind each, and the live row each one produces |
+| `/strategies` | Compare | the league table `npm run league` keeps — rows at or above the quickpick baseline whose last prize is within 50 draws of the next one — with search, type filter, sorting (Score, Prizes, Hot), current-pick shape and ball-form diagnostics, chance nulls beside every metric, and the cross-panel showcase: the ten multi-panel selection rules, the Insights panels behind each, and the live row each one produces |
 
-Design language: a dark-first mission-control console — canvas `#041018`, panel surfaces `#07202C`, 1px teal hairlines `#124155`, one signal colour (teal `#2EE6C5`, `#0F9E86` in light mode) with cyan `#35D6FF` as the second data hue, gold for the jackpot, and a cold→hot ramp for the heat board. Type is Sora for display, DM Sans for body, mono for labels and figures. The console is dark by default; the header toggle pins light (`data-theme`).
+Design language: a dark-first mission-control console — canvas `#041018`, panel surfaces `#07202C`, 1px teal hairlines `#124155`, one signal colour (teal `#2EE6C5`, `#0F9D8A` in light mode) with cyan `#35D6FF` as the second data hue, gold for the jackpot, and a cold→hot ramp for the heat board. Type is Sora for display, DM Sans for body, mono for labels and figures. The console is dark by default; the header toggle pins light (`data-theme`).
 
 ## Quickstart
 
@@ -31,7 +31,7 @@ Node ≥ 18 required. `npm run refresh` is idempotent: it keeps `public/data/dra
 
 | File                                | Produced by         | Shape                                                                     |
 | ----------------------------------- | ------------------- | ------------------------------------------------------------------------- |
-| `public/data/draws.json`            | `npm run refresh`   | 1,892 draws, #2341–#4232, with prize tables where available               |
+| `public/data/draws.json`            | `npm run refresh`   | the whole archive, #2341 to the latest draw, with prize tables where available |
 | `public/data/analysis.json`         | `npm run refresh`   | 6/49-era statistics (coverage, frequency, hot/cold, sums, pairs, weekday) |
 | `public/data/strategies.json`       | `npm run league`    | the ranked strategy league + a `meta` block (folds, chance nulls, families) |
 | `public/data/prize-events.json`     | `npm run league`    | the prize-hit ledger — per strategy, every prize fold (draw, date, tier, line); the tier tiles expand into it |
@@ -66,14 +66,14 @@ Analysis and strategy stats use the **6/49 era only** (draws since 9 Oct 2014); 
 - **All time**: 6/49-era frequency from `analysis.json`
 - **Last 50**: Trailing 50-draw frequency
 - **10-Draw Surge**: Short-term momentum z-score
-- **Skip / Due**: Current unhit gap vs median cycle
+- **Skip / Due**: Current unhit gap vs the average cycle (49/6, about 8.2 draws)
 - **RSI-14**: 14-draw Relative Strength Index
 - **Bot Votes**: Consensus selections across every active league strategy
 
-The play slip beside the board supports **System 6, 7 and 8** lines with live **Ticket X-Ray** analytics:
-- 7-metric indicator grid: Sum, AC value, Span, Odd/Even, Consecutive pairs, 3-Term arithmetic progressions, and Distinct tails, plus composition flags for rare line shapes.
-- Full 1,892-draw historical backtester: how many numbers the line would have matched in every archived draw, and the prize tiers those matches hit (C(N, 6) combinations).
-- Instant preset: `Bot Consensus` in the X-Ray empty state loads the league-wide vote line into the slip.
+The play slip above the board supports **System 6, 7 and 8** lines:
+- Line sizes: `Ordinary` (6 numbers), `System 7` and `System 8`.
+- One shared line: tapping a number on the board adds, removes or swaps it in the slip, and each slip ball wears the active lens's heat tint.
+- `Quick pick` loads the current pick of a randomly chosen league strategy, extended with random balls on System 7/8, and names the strategy it came from.
 
 ## Deploy
 
