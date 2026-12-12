@@ -54,7 +54,7 @@ make nulls          # 1. recompute the exact null tables (offline)
 make verify:nulls   # 2. re-derive them from the archive, fail on drift
 npm run league      # 3. rebuild strategies.json + cross-panel-playbook.json + prize-events.json + data/league-cache.json
 npm run graph       # 4. rebuild graph.json + graph-*.csv (Vite SSR bundle)
-npm run verify:data # 5. contract audit — unique ids/names, zero payout words, nulls, rank permutation
+npm run verify:data # 5. contract audit — unique ids/names, zero payout words, nulls, rank permutation, fresh current picks
 npm run build       # 6. strict TypeScript (tsc -b) + production Vite bundle
 ```
 
