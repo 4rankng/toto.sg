@@ -55,28 +55,32 @@ export const CHANCE = {
     // selects the tier, and the tiers weigh differently (TIER_WEIGHTS): five
     // main numbers with the additional is G2 (8), without it G3 (5); three
     // with the additional is G6 (2), without it G7 (1). Chance null =
-    // Σ P(tier)·weight(tier) ≈ 2.11 per 100 draws.
+    // Σ P(tier)·weight(tier) ≈ 2.19 per 100 draws.
     weightedPrizesPer100Draws:
         Math.round(
             (pExactly(6) * 13 +
                 (pExactly(5) * 8) / 43 +
                 (pExactly(5) * 42 * 5) / 43 +
-                (pExactly(4) * 4) / 43 +
-                (pExactly(4) * 42 * 3) / 43 +
-                (pExactly(3) * 2) / 43 +
-                (pExactly(3) * 42) / 43) *
+                (pExactly(4) * 2 * 4) / 43 +
+                (pExactly(4) * 41 * 3) / 43 +
+                (pExactly(3) * 3 * 2) / 43 +
+                (pExactly(3) * 40) / 43) *
                 10000,
-        ) / 100, // 2.11
-    // Per-tier hit probabilities. The additional ball is uniform over the 43
-    // unmatched numbers, so G2/G4/G6 (with additional) = P(k matches)/43 and
-    // G3/G5/G7 = P(k matches)·42/43. Exact floats — no rounding.
+        ) / 100, // 2.19
+    // Per-tier hit probabilities. Given k main numbers matched, the line's
+    // other 6−k numbers sit among the 43 balls that were not drawn as main
+    // numbers — the pool the additional ball is uniform over — so the
+    // additional is on the line with probability (6−k)/43 and off it with
+    // (37+k)/43. G2/G4/G6 (with additional) = P(k matches)·(6−k)/43 and
+    // G3/G5/G7 = P(k matches)·(37+k)/43; at k = 6 no line number is left for
+    // the additional, so G1 = P(6 matches). Exact floats — no rounding.
     tierG1: pExactly(6),
     tierG2: (pExactly(5) * 1) / 43,
     tierG3: (pExactly(5) * 42) / 43,
-    tierG4: (pExactly(4) * 1) / 43,
-    tierG5: (pExactly(4) * 42) / 43,
-    tierG6: (pExactly(3) * 1) / 43,
-    tierG7: (pExactly(3) * 42) / 43,
+    tierG4: (pExactly(4) * 2) / 43,
+    tierG5: (pExactly(4) * 41) / 43,
+    tierG6: (pExactly(3) * 3) / 43,
+    tierG7: (pExactly(3) * 40) / 43,
     // Hit depth, reader's scale: a draw earns 2^(matched−2) points — 2-match
     // = 1, 3 = 2, 4 = 4, 5 = 8, 6 = 16 — so matching more numbers always
     // scores exponentially more than matching fewer. A lone 1-match is noise
