@@ -6,6 +6,8 @@
 // Every rule gets (prior, target, rng, prepared) and may only read draws
 // strictly before target.draw. Determinism: the only randomness is the
 // league's rngFor(id, draw) — used for k-means seeding and tie-breaks.
+import { defineFamily } from "./platform/family.mjs";
+
 const POOL = 49;
 const PICKS = 6;
 
@@ -545,4 +547,4 @@ export const LITERATURE_STRATEGIES = [
     ["litNeuralPairSgd", "Neural Logit + Pair Mass", "Literature", "The per-ball logistic net plus one extra feature: decayed ball-pair co-occurrence mass (how often this ball has co-drawn with the previous draw's balls)."],
 ];
 
-export const LITERATURE_FAMILY = { rules: LITERATURE_RULES, rows: LITERATURE_STRATEGIES };
+export const LITERATURE_FAMILY = defineFamily({ rules: LITERATURE_RULES, rows: LITERATURE_STRATEGIES });
