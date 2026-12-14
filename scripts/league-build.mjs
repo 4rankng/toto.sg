@@ -224,8 +224,9 @@ const main = async () => {
 
     // Why these six: each row's line read off the archive through the one
     // helper verify:data recomputes it with — no editorial text, just the
-    // carry, the sum against the common band, the shape, the longest run and
-    // the longest wait. The live record (row.live) came with the evaluation.
+    // carry, the sum against the most common band, the shape, the longest run
+    // and the longest wait. The live record (row.live) came with the
+    // evaluation.
     for (const row of table) row.pickFacts = lineFacts(row.currentPick, era, sumBand);
 
     // Display score: raw prize points are ladder-weighted (G7=1, G6=2, G5=3,

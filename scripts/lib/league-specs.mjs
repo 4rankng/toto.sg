@@ -285,7 +285,9 @@ const RUN_WORDS = ["", "one", "two", "three", "four", "five", "six"];
  *
  * Five facts joined by " · ", every ball two digits:
  *   carry  the picked balls among the most recent draw's six winning numbers
- *   sum    the line's sum against the common band
+ *   sum    the line's sum against the most common band (the analysis's
+ *          single modal bucket — about one draw in eight, so not "the
+ *          common" one)
  *   shape  how many balls are odd, how many are low (1–24)
  *   runs   the longest run of consecutive balls — the lowest run wins a tie
  *   wait   the picked ball that has waited longest since it last appeared,
@@ -308,7 +310,7 @@ export const lineFacts = (pick, eraDraws, sumBand) => {
 
     const sum = sorted.reduce((total, n) => total + n, 0);
     const place = sum > sumBand.hi ? "above" : sum < sumBand.lo ? "below" : "inside";
-    const sumFact = `sum ${sum}, ${place} the common ${sumBand.lo}-${sumBand.hi} band`;
+    const sumFact = `sum ${sum}, ${place} the most common ${sumBand.lo}-${sumBand.hi} band`;
 
     const shape = `${sorted.filter((n) => n % 2 === 1).length} odd, ${sorted.filter((n) => n <= 24).length} low`;
 

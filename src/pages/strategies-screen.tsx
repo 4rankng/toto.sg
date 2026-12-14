@@ -94,6 +94,9 @@ const StrategyDetail = ({
     const liveFolds = row.live?.folds ?? 0;
     const liveChanceHits = liveFolds * chance.expectedHitsPerLine;
     const liveChancePrizes = (liveFolds * chance.prizesPer100Draws) / 100;
+    // A small expectation lives in its decimals: two of them below 10, one
+    // from there (0.19, 1.86, 12.4).
+    const chancePrizesText = liveChancePrizes < 10 ? liveChancePrizes.toFixed(2) : liveChancePrizes.toFixed(1);
 
     return (
         <div className={cx("min-w-0 flex flex-col gap-3", className)}>
@@ -189,7 +192,7 @@ const StrategyDetail = ({
                     >
                         {formatNumber(row.live?.prizes ?? 0)} prizes · {formatNumber(row.live?.hits ?? 0)} hits in {formatNumber(liveFolds)} draws
                         <span className="block font-mono text-[11px] font-normal text-ink-subtle tabular-nums" title="Chance rates over the same number of draws">
-                            chance {liveChancePrizes.toFixed(1)} prizes · {liveChanceHits.toFixed(1)} hits
+                            chance {chancePrizesText} prizes · {liveChanceHits.toFixed(1)} hits
                         </span>
                     </dd>
                 </div>
