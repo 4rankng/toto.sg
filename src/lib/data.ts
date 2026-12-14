@@ -123,6 +123,19 @@ export interface StrategyRow {
     lastPrizeDraw: number | null;
     rank: number;
     currentPick: number[];
+    /** Why these six — the line's facts off the archive: carry from the last draw, sum against the common band, odd/low split, longest run, longest wait. */
+    pickFacts: string;
+    /** The out-of-sample record since the league was frozen (meta.liveFromDraw) — the folds graded live, never the in-sample walk-forward. */
+    live: {
+        /** The first draw graded live. */
+        fromDraw: number;
+        /** Graded folds from that draw on. */
+        folds: number;
+        /** Main numbers matched over them (chance: 0.7347 per draw). */
+        hits: number;
+        /** Prize folds among them — 3+ matched (chance: 1.86 per 100 draws). */
+        prizes: number;
+    };
 }
 
 export interface StrategyMeta {
@@ -161,6 +174,8 @@ export interface StrategyMeta {
         halfLifeDraws: number;
         chanceHotScore: number;
     };
+    /** The first draw graded live — where every row's `live` record starts. */
+    liveFromDraw: number;
     families: string[];
 }
 

@@ -89,6 +89,11 @@ const StrategyDetail = ({
     const tierChance = (tier: string) => folds * Number(chance[`tier${tier.replace("g", "G")}` as keyof typeof chance] ?? 0);
     const prizeDelta = (row.totalPrizes ?? 0) - Math.round((folds * chance.prizesPer100Draws) / 100);
     const hotDelta = Math.round(((row.hotScore ?? 0) - hot.chanceHotScore) * 10) / 10;
+    // The live record's chance nulls scale with its own fold count — the
+    // meta rates are per draw / per 100 draws, same as every other strip.
+    const liveFolds = row.live?.folds ?? 0;
+    const liveChanceHits = liveFolds * chance.expectedHitsPerLine;
+    const liveChancePrizes = (liveFolds * chance.prizesPer100Draws) / 100;
 
     return (
         <div className={cx("min-w-0 flex flex-col gap-3", className)}>
@@ -174,6 +179,18 @@ const StrategyDetail = ({
                                 last prize draw {row.lastPrizeDraw} · {nextDraw - row.lastPrizeDraw} draw{nextDraw - row.lastPrizeDraw === 1 ? "" : "s"} ago
                             </span>
                         )}
+                    </dd>
+                </div>
+                <div className="min-w-[150px] flex-1 px-3 py-2">
+                    <dt className="text-[10px] font-semibold tracking-[0.08em] text-ink-muted uppercase">Live since #{row.live?.fromDraw}</dt>
+                    <dd
+                        className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums"
+                        title={`The folds graded from draw #${row.live?.fromDraw} on — the out-of-sample record since the league was frozen`}
+                    >
+                        {formatNumber(row.live?.prizes ?? 0)} prizes · {formatNumber(row.live?.hits ?? 0)} hits in {formatNumber(liveFolds)} draws
+                        <span className="block font-mono text-[11px] font-normal text-ink-subtle tabular-nums" title="Chance rates over the same number of draws">
+                            chance {liveChancePrizes.toFixed(1)} prizes · {liveChanceHits.toFixed(1)} hits
+                        </span>
                     </dd>
                 </div>
                 <div className="min-w-[110px] flex-1 px-3 py-2">
@@ -654,6 +671,13 @@ export const StrategiesScreen = () => {
                                                             ? `last prize ${row.lastPrizeDraw} · ${meta.nextDraw - row.lastPrizeDraw} draw${meta.nextDraw - row.lastPrizeDraw === 1 ? "" : "s"} ago`
                                                             : `${formatNumber(row.totalPrizes ?? 0)} prizes · best ${row.bestGroup != null ? `G${row.bestGroup}` : "—"}`}
                                                     </span>
+                                                </span>
+
+                                                {/* Line 3 — why these six: the line's facts off the archive, in
+                                                    plain words that wrap under the balls. */}
+                                                <span className="min-w-0 pl-8 text-[11px] leading-4 break-words text-ink-muted">
+                                                    <span className="font-mono text-[9px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">Why these six · </span>
+                                                    {row.pickFacts}
                                                 </span>
                                             </button>
                                         </div>
