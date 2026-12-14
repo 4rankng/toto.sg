@@ -38,9 +38,11 @@
 // CARD FACTS — every table row also carries two facts computed from the
 // archive, no editorial text: `pickFacts`, the line's own "why these six"
 // (lineFacts in league-specs.mjs: carry from the last draw, sum band, odd/low
-// split, longest run, longest wait), and `live`, the out-of-sample record
-// since LIVE_FROM_DRAW (league-eval.mjs) — folds, main numbers matched, prize
-// folds. verify:data re-derives both: the facts through the same lineFacts,
+// split, longest run, longest wait), and `live`, the recent record since
+// LIVE_FROM_DRAW (league-eval.mjs; printed as "Since #4233"; the table's rows
+// are re-selected on every rebuild, so it is not an out-of-sample test) —
+// folds, main numbers matched, prize folds. verify:data re-derives both: the
+// facts through the same lineFacts,
 // the live record from the cached picks re-graded against draws.json, never
 // from the stored grades.
 import { mkdir, readFile, writeFile } from "node:fs/promises";

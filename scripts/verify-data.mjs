@@ -359,9 +359,9 @@ const checkCurrentPicks = async (league, draws, assembly) => {
 };
 
 // The card-facts gate. Every table row carries two facts the card prints:
-// `pickFacts` ("why these six") and `live` (the record since the league was
-// frozen). Both are recomputed here from the committed archive — never from
-// the grades the build stored:
+// `pickFacts` ("why these six") and `live` (the recent record since
+// LIVE_FROM_DRAW). Both are recomputed here from the committed archive —
+// never from the grades the build stored:
 //   pickFacts  lineFacts over the row's own currentPick, the era draws and
 //              analysis.json's modal sum band — the same helper the build
 //              used, so a stale or hand-edited line fails;

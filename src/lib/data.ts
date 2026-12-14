@@ -125,7 +125,7 @@ export interface StrategyRow {
     currentPick: number[];
     /** Why these six — the line's facts off the archive: carry from the last draw, sum against the most common band, odd/low split, longest run, longest wait. */
     pickFacts: string;
-    /** The out-of-sample record since the league was frozen (meta.liveFromDraw) — the folds graded live, never the in-sample walk-forward. */
+    /** Results over the graded folds from meta.liveFromDraw on — the most recent draws. The table's rows are re-selected on every rebuild, so these figures are not an out-of-sample test. */
     live: {
         /** The first draw graded live. */
         fromDraw: number;

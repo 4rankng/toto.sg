@@ -32,10 +32,10 @@ export const REJECT_CAP = 10000; // per draw; a cap hit means a bug in the rule 
 export const WARMUP_DRAWS = 50;
 
 /**
- * The first draw graded live after the league was frozen — the only
- * out-of-sample window. Every fold from this draw on is a row's live record
- * (`live` on the returned row: folds, main numbers matched, prize folds); the
- * folds before it are the in-sample walk-forward the league was built on.
+ * The first draw of the recent-results window the strategy cards show. Every
+ * fold from this draw on is a row's live record (`live` on the returned row:
+ * folds, main numbers matched, prize folds); the folds before it are the
+ * in-sample walk-forward the league was built on.
  */
 export const LIVE_FROM_DRAW = 4233;
 

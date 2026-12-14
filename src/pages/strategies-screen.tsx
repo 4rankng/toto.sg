@@ -185,10 +185,10 @@ const StrategyDetail = ({
                     </dd>
                 </div>
                 <div className="min-w-[150px] flex-1 px-3 py-2">
-                    <dt className="text-[10px] font-semibold tracking-[0.08em] text-ink-muted uppercase">Live since #{row.live?.fromDraw}</dt>
+                    <dt className="text-[10px] font-semibold tracking-[0.08em] text-ink-muted uppercase">Since #{row.live?.fromDraw}</dt>
                     <dd
                         className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums"
-                        title={`The folds graded from draw #${row.live?.fromDraw} on — the out-of-sample record since the league was frozen`}
+                        title={`Results over the graded draws from #${row.live?.fromDraw} on — the most recent folds, with the chance figures over the same number of draws`}
                     >
                         {formatNumber(row.live?.prizes ?? 0)} prizes · {formatNumber(row.live?.hits ?? 0)} hits in {formatNumber(liveFolds)} draws
                         <span className="block font-mono text-[11px] font-normal text-ink-subtle tabular-nums" title="Chance rates over the same number of draws">
