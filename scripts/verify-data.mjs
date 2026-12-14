@@ -23,7 +23,13 @@
 //                    processes contributes the line the league build
 //                    recorded for this archive in data/league-cache.json —
 //                    and a pick that is not what its rule produces is stale
-//                    and fails per row.
+//                    and fails per row. The two card facts are then
+//                    re-derived per row: pickFacts ("why these six") through
+//                    the shared lineFacts over the row's pick, the era draws
+//                    and analysis.json's modal sum band, and the live record
+//                    since LIVE_FROM_DRAW from the cached fold picks
+//                    re-graded against draws.json — never from the stored
+//                    grades. meta.liveFromDraw must equal LIVE_FROM_DRAW.
 //   prize-events.json
 //                    the prize-hit ledger: one entry per (strategy, prize
 //                    fold) — draw, date, tier, line. Every entry must
@@ -39,8 +45,8 @@
 //                    a contract breach, not a formatting nit.
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { CHANCE, TIER_WEIGHTS } from "./lib/league-eval.mjs";
-import { archiveHashes, assembleLeague, currentPicksFromRules } from "./lib/league-specs.mjs";
+import { CHANCE, LIVE_FROM_DRAW, TIER_WEIGHTS } from "./lib/league-eval.mjs";
+import { archiveHashes, assembleLeague, currentPicksFromRules, lineFacts, parseSumBand } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 
 const DATA_DIR = fileURLToPath(new URL("../public/data/", import.meta.url));
@@ -268,14 +274,13 @@ const NON_REPRODUCIBLE_RULES = new Set([
 // whole-archive hash — so the vote is the build's own. A declared rule
 // without such a line falls back to its cache-free line, and the result
 // says so: the gate never passes on an unspoken assumption.
-const checkCurrentPicks = async (league, draws) => {
-    let assembly;
+const checkCurrentPicks = async (league, draws, assembly) => {
+    if (!assembly) return undefined; // main() already recorded why
     let archiveHash;
     try {
-        assembly = assembleLeague(draws);
         ({ archiveHash } = archiveHashes(draws));
     } catch (err) {
-        failures.push(`currentPick gate: the league cannot be assembled from draws.json — ${err.message}`);
+        failures.push(`currentPick gate: the archive cannot be hashed — ${err.message}`);
         return undefined;
     }
     // The league always picks for the draw after the last archived one; an
@@ -351,6 +356,78 @@ const checkCurrentPicks = async (league, draws) => {
         );
     }
     return { draw: assembly.nextDrawNo, voteSource };
+};
+
+// The card-facts gate. Every table row carries two facts the card prints:
+// `pickFacts` ("why these six") and `live` (the record since the league was
+// frozen). Both are recomputed here from the committed archive — never from
+// the grades the build stored:
+//   pickFacts  lineFacts over the row's own currentPick, the era draws and
+//              analysis.json's modal sum band — the same helper the build
+//              used, so a stale or hand-edited line fails;
+//   live       every cached fold pick from LIVE_FROM_DRAW on, re-graded by
+//              plain intersection with the era draws of draws.json:
+//              hits = Σ |pick ∩ numbers|, prizes = the folds with 3+ matched
+//              (exactly the fold scoreLine grades into a prize group),
+//              folds = the era draws from LIVE_FROM_DRAW on inside the fold
+//              window. The cache's stored matched count and prize group are
+//              never read.
+// One failing row fails the gate.
+const checkCardFacts = async (league, analysis, assembly) => {
+    if (!assembly) return undefined; // main() already recorded why
+    check(
+        league?.meta?.liveFromDraw === LIVE_FROM_DRAW,
+        `strategies.json: meta.liveFromDraw (${league?.meta?.liveFromDraw}) must be ${LIVE_FROM_DRAW} — the first draw graded live`,
+    );
+    let sumBand;
+    try {
+        sumBand = parseSumBand(analysis?.sum?.modalRange);
+    } catch (err) {
+        failures.push(`card facts gate: ${err.message}`);
+        return undefined;
+    }
+    let entries;
+    try {
+        entries = JSON.parse(await readFile(CACHE_PATH, "utf8"))?.entries ?? {};
+    } catch {
+        entries = {};
+    }
+    const phase2 = new Set(assembly.crossPanelSpecs.map((spec) => spec.id));
+    const liveDraws = [];
+    for (let i = assembly.foldStart; i < assembly.foldEnd; i += 1) {
+        if (assembly.era[i].draw >= LIVE_FROM_DRAW) liveDraws.push(assembly.era[i]);
+    }
+    const rows = Array.isArray(league?.strategies) ? league.strategies : [];
+    for (const row of rows) {
+        let hits = 0;
+        let prizes = 0;
+        for (const draw of liveDraws) {
+            // Phase-2 entries live under the base-set fingerprint, exactly
+            // as the build keys them.
+            const entry = entries[phase2.has(row?.id) ? `${row.id}:${assembly.baseSetHash}:${draw.draw}` : `${row?.id}:${draw.draw}`];
+            if (!Array.isArray(entry?.p)) {
+                check(false, `${row?.id}: no cached pick for draw ${draw.draw} — the live record cannot be re-graded`);
+                continue;
+            }
+            const matched = entry.p.filter((n) => draw.numbers.includes(n)).length;
+            hits += matched;
+            if (matched >= 3) prizes += 1;
+        }
+        const live = row?.live;
+        check(
+            live?.fromDraw === LIVE_FROM_DRAW && live?.folds === liveDraws.length && live?.hits === hits && live?.prizes === prizes,
+            `${row?.id}: live ${JSON.stringify(live ?? null)} is not the recomputed record { fromDraw: ${LIVE_FROM_DRAW}, folds: ${liveDraws.length}, hits: ${hits}, prizes: ${prizes} }`,
+        );
+        let facts;
+        try {
+            facts = lineFacts(row?.currentPick, assembly.era, sumBand);
+        } catch (err) {
+            check(false, `${row?.id}: pickFacts cannot be derived from its pick — ${err.message}`);
+            continue;
+        }
+        check(row?.pickFacts === facts, `${row?.id}: pickFacts "${row?.pickFacts}" is not what lineFacts makes of its pick — "${facts}"`);
+    }
+    return { rows: rows.length, folds: liveDraws.length };
 };
 
 
@@ -468,7 +545,16 @@ const main = async () => {
 
     const league = await read("strategies.json");
     checkStrategies(league);
-    const pickedFor = await checkCurrentPicks(league, draws);
+    // The league is assembled from draws.json once; the fresh-pick gate and
+    // the card-facts gate both read it.
+    let assembly;
+    try {
+        assembly = assembleLeague(draws);
+    } catch (err) {
+        failures.push(`league assembly: cannot be assembled from draws.json — ${err.message}`);
+    }
+    const pickedFor = await checkCurrentPicks(league, draws, assembly);
+    const facts = await checkCardFacts(league, analysis, assembly);
 
     const prizeEvents = await read("prize-events.json");
     checkPrizeEvents(prizeEvents, league, draws);
@@ -495,6 +581,11 @@ const main = async () => {
     if (pickedFor) {
         console.log(
             `✓ currentPick     ${league.strategies.length} table rows re-picked from draws.json for draw #${pickedFor.draw} (vote: ${pickedFor.voteSource}) — every pick matches its rule`,
+        );
+    }
+    if (facts) {
+        console.log(
+            `✓ card facts      ${facts.rows} table rows — pickFacts re-derived through lineFacts from draws.json + analysis.json; live records re-graded from the cached picks over ${facts.folds} draws since #${LIVE_FROM_DRAW}, stored grades never read`,
         );
     }
     console.log(

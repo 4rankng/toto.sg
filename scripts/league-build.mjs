@@ -34,10 +34,19 @@
 // reproducible across processes contributes the line this build recorded for
 // the archive — and fails on a pick that is not what its rule produces for
 // the next draw.
+//
+// CARD FACTS — every table row also carries two facts computed from the
+// archive, no editorial text: `pickFacts`, the line's own "why these six"
+// (lineFacts in league-specs.mjs: carry from the last draw, sum band, odd/low
+// split, longest run, longest wait), and `live`, the out-of-sample record
+// since LIVE_FROM_DRAW (league-eval.mjs) — folds, main numbers matched, prize
+// folds. verify:data re-derives both: the facts through the same lineFacts,
+// the live record from the cached picks re-graded against draws.json, never
+// from the stored grades.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { CHANCE, evaluateStrategy, round2 } from "./lib/league-eval.mjs";
-import { archiveHashes, assembleLeague } from "./lib/league-specs.mjs";
+import { CHANCE, LIVE_FROM_DRAW, evaluateStrategy, round2 } from "./lib/league-eval.mjs";
+import { archiveHashes, assembleLeague, lineFacts, parseSumBand } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 import { CROSS_PANEL_PLAYBOOK } from "./lib/cross-panel-playbook.mjs";
 
@@ -53,6 +62,9 @@ const main = async () => {
     // current pick through exactly what this build evaluates.
     const { era, foldStart, foldEnd, nextDrawNo, nextTarget, env, baseSpecs, crossPanelSpecs, specs, baseSetHash, vote } = assembleLeague(draws);
     const expectedHits = CHANCE.expectedHitsPerLine;
+    // The common sum band the card's facts name — the analysis's own modal
+    // range, read by verify:data from the same file.
+    const sumBand = parseSumBand(JSON.parse(await readFile(`${DATA_DIR}analysis.json`, "utf8"))?.sum?.modalRange);
 
     // The rolling hashes of the archive — prefixes.get(n) is the hash of
     // every draw THROUGH n, n itself included, because a fold entry stores
@@ -210,6 +222,12 @@ const main = async () => {
         row.rank = i + 1;
     });
 
+    // Why these six: each row's line read off the archive through the one
+    // helper verify:data recomputes it with — no editorial text, just the
+    // carry, the sum against the common band, the shape, the longest run and
+    // the longest wait. The live record (row.live) came with the evaluation.
+    for (const row of table) row.pickFacts = lineFacts(row.currentPick, era, sumBand);
+
     // Display score: raw prize points are ladder-weighted (G7=1, G6=2, G5=3,
     // G4=4, G3=5, G2=8, G1=13 — TIER_WEIGHTS), so scores are small integers.
     // Normalise on a log scale against the league's THEORETICAL CEILING — every
@@ -228,6 +246,7 @@ const main = async () => {
             folds: foldEnd - foldStart,
             chance: CHANCE,
             hot: { halfLifeDraws: HOT_HALF_LIFE, chanceHotScore },
+            liveFromDraw: LIVE_FROM_DRAW,
             families: [...new Set(table.map((row) => row.family))].sort((a, b) => a.localeCompare(b)),
         },
         strategies: table,

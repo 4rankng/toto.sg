@@ -17,6 +17,10 @@
 //                       vote. The caller records the base rules' lines
 //                       (each fold's, and the next draw's); the phase-2
 //                       prepares read the assembled vote.
+//   WHY THESE SIX       lineFacts — the facts behind a line (carry from the
+//                       last draw, sum band, shape, longest run, longest
+//                       wait), read off the era draws alone; every table row
+//                       carries the string, and the gate re-derives it.
 //
 // scripts/league-build.mjs (the build) and scripts/verify-data.mjs (the
 // fresh-pick gate) both import this module, so the gate recomputes a current
@@ -242,4 +246,104 @@ export const currentPicksFromRules = (assembly, lineFor) => {
     }
     for (const spec of assembly.crossPanelSpecs) picks.set(spec.id, currentPickFromRules(spec, assembly));
     return picks;
+};
+
+// ---------------------------------------------------------------------------
+// Why these six — the facts behind a line, read off the archive
+// ---------------------------------------------------------------------------
+
+/** Every ball two digits, the way the site prints them. */
+const ball = (n) => String(n).padStart(2, "0");
+
+/** "38" / "38 and 39" / "16, 38 and 39". */
+const list = (items) => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
+/**
+ * The modal sum band analysis.json publishes ("150-159") as { lo, hi } — the
+ * inclusive bounds of the analysis's own bucket. Throws on anything else: a
+ * band the build cannot read must fail the build, not print a wrong fact.
+ */
+export const parseSumBand = (modalRange) => {
+    const match = /^(\d+)-(\d+)$/.exec(String(modalRange ?? ""));
+    if (!match) throw new Error(`analysis.json sum.modalRange is not a "lo-hi" band: ${JSON.stringify(modalRange)}`);
+    const lo = Number(match[1]);
+    const hi = Number(match[2]);
+    if (lo > hi) throw new Error(`analysis.json sum.modalRange runs backwards: ${modalRange}`);
+    return { lo, hi };
+};
+
+const RUN_WORDS = ["", "one", "two", "three", "four", "five", "six"];
+
+/**
+ * One plain line of facts per row — why tonight's line looks the way it does,
+ * read off the archive alone. Pure: no cache, no artifact, no clock, so the
+ * build and the gate derive the same string from the same three inputs.
+ *
+ *   pick      the line a rule plays for the next draw, in any order
+ *   eraDraws  the archived 6/49-era draws strictly before the next draw, ascending
+ *   sumBand   { lo, hi } — the modal sum band (parseSumBand)
+ *
+ * Five facts joined by " · ", every ball two digits:
+ *   carry  the picked balls among the most recent draw's six winning numbers
+ *   sum    the line's sum against the common band
+ *   shape  how many balls are odd, how many are low (1–24)
+ *   runs   the longest run of consecutive balls — the lowest run wins a tie
+ *   wait   the picked ball that has waited longest since it last appeared,
+ *          in draws from the end of the era (the lower ball wins a tie;
+ *          "never drawn" if it never did)
+ *
+ * Throws on an empty pick or an empty archive: there is no honest sentence
+ * to write for either.
+ */
+export const lineFacts = (pick, eraDraws, sumBand) => {
+    if (!Array.isArray(pick) || pick.length === 0) throw new Error("lineFacts: the pick holds no balls");
+    if (!Array.isArray(eraDraws) || eraDraws.length === 0) throw new Error("lineFacts: no archived draws before the pick");
+    const sorted = [...pick].sort((a, b) => a - b);
+    const balls = sorted.map(ball);
+    const last = eraDraws[eraDraws.length - 1];
+
+    const carries = sorted.filter((n) => last.numbers.includes(n)).map(ball);
+    const carry =
+        carries.length === 0 ? `no carry from draw #${last.draw}` : `carries ${list(carries)} from draw #${last.draw}`;
+
+    const sum = sorted.reduce((total, n) => total + n, 0);
+    const place = sum > sumBand.hi ? "above" : sum < sumBand.lo ? "below" : "inside";
+    const sumFact = `sum ${sum}, ${place} the common ${sumBand.lo}-${sumBand.hi} band`;
+
+    const shape = `${sorted.filter((n) => n % 2 === 1).length} odd, ${sorted.filter((n) => n <= 24).length} low`;
+
+    // The longest run of consecutive balls; a later run of the same length
+    // never replaces an earlier one, so the lowest run is the one named.
+    let runAt = 0;
+    let bestAt = 0;
+    let bestLength = 1;
+    for (let i = 1; i < sorted.length; i += 1) {
+        if (sorted[i] !== sorted[i - 1] + 1) runAt = i;
+        if (i - runAt + 1 > bestLength) {
+            bestAt = runAt;
+            bestLength = i - runAt + 1;
+        }
+    }
+    const run = balls.slice(bestAt, bestAt + bestLength).join("-");
+    const runs =
+        bestLength >= 3 ? `run of ${RUN_WORDS[bestLength]} ${run}` : bestLength === 2 ? `adjacent pair ${run}` : "no adjacent numbers";
+
+    // Draws since a ball last appeared, from the end of the era — the same
+    // skip figure analysis.json's lastSeen and the card's Skip row carry.
+    const waitOf = (n) => {
+        for (let i = eraDraws.length - 1; i >= 0; i -= 1) if (eraDraws[i].numbers.includes(n)) return eraDraws.length - 1 - i;
+        return null;
+    };
+    let waitBall = sorted[0];
+    let waitDraws = waitOf(waitBall);
+    for (const n of sorted.slice(1)) {
+        const waited = waitOf(n);
+        if (waited === null ? waitDraws !== null : waitDraws !== null && waited > waitDraws) {
+            waitBall = n;
+            waitDraws = waited;
+        }
+    }
+    const wait = `longest wait ${ball(waitBall)} (${waitDraws === null ? "never drawn" : `${waitDraws} draw${waitDraws === 1 ? "" : "s"}`})`;
+
+    return [carry, sumFact, shape, runs, wait].join(" · ");
 };

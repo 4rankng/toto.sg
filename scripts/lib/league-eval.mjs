@@ -31,6 +31,14 @@ export const REJECT_CAP = 10000; // per draw; a cap hit means a bug in the rule 
  */
 export const WARMUP_DRAWS = 50;
 
+/**
+ * The first draw graded live after the league was frozen — the only
+ * out-of-sample window. Every fold from this draw on is a row's live record
+ * (`live` on the returned row: folds, main numbers matched, prize folds); the
+ * folds before it are the in-sample walk-forward the league was built on.
+ */
+export const LIVE_FROM_DRAW = 4233;
+
 // ---------------------------------------------------------------------------
 // Chance nulls for a uniform random 6-of-49 line vs a 6-number draw.
 // P(k) = C(6,k)·C(43,6−k)/C(49,6).
@@ -186,6 +194,13 @@ export function evaluateStrategy(
     let weightedPrizes = 0;
     let depthPoints = 0;
     let bestGroup = null;
+    // The live record: the same per-fold grades, counted over the folds from
+    // LIVE_FROM_DRAW on. Three or more main numbers is a prize fold — exactly
+    // the `group > 0` the score counts, so the gate can re-derive it from the
+    // pick and the draw alone.
+    let liveFolds = 0;
+    let liveHits = 0;
+    let livePrizes = 0;
     const tierCounts = { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, g6: 0, g7: 0 };
     for (let i = foldStart; i < foldEnd; i++) {
         const draw = era[i];
@@ -212,6 +227,11 @@ export function evaluateStrategy(
         }
         onPick?.(draw.draw, pick);
         perFoldHits.push(matched);
+        if (draw.draw >= LIVE_FROM_DRAW) {
+            liveFolds += 1;
+            liveHits += matched;
+            if (matched >= 3) livePrizes += 1;
+        }
         totalHits += matched;
         if (matched >= 2) twoPlusDraws += 1; // hit-rate metric: a lone 1-match is noise
         if (matched >= 2) depthPoints += 2 ** (matched - 2); // 1/2/4/8/16 for 2/3/4/5/6 matched
@@ -262,5 +282,6 @@ export function evaluateStrategy(
         recent12,
         rank: 0, // assigned by the league-wide re-rank
         currentPick,
+        live: { fromDraw: LIVE_FROM_DRAW, folds: liveFolds, hits: liveHits, prizes: livePrizes },
     };
 }
