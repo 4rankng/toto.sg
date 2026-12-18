@@ -45,7 +45,7 @@
 //                    a contract breach, not a formatting nit.
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { CHANCE, LIVE_FROM_DRAW, TIER_WEIGHTS } from "./lib/league-eval.mjs";
+import { CHANCE, LIVE_FROM_DRAW, round2, TIER_WEIGHTS } from "./lib/league-eval.mjs";
 import { archiveHashes, assembleLeague, currentPicksFromRules, lineFacts, parseSumBand } from "./lib/league-specs.mjs";
 import { scoreLine } from "./lib/toto.mjs";
 
@@ -224,7 +224,13 @@ const checkStrategies = (league) => {
         );
         check(Number.isInteger(row?.twoPlusDraws) && row.twoPlusDraws >= 0 && row.twoPlusDraws <= league.meta.folds, `${where}: twoPlusDraws must be 0-${league.meta.folds}`);
         check(Number.isInteger(row?.totalHits) && row.totalHits >= 0 && row.totalHits <= league.meta.folds * 6, `${where}: totalHits must be 0-${league.meta.folds * 6}`);
-        check(Math.abs(row.meanHits - row.totalHits / league.meta.folds) < 0.005, `${where}: meanHits must equal totalHits / folds`);
+        // meanHits is published to two decimals — the build writes round2(totalHits / folds)
+        // (league-eval.mjs) — so the gate compares against that same rounding. A distance
+        // tolerance below 0.005 rejects the correctly rounded mean whenever the exact mean
+        // lands on a half-step (918 / 1200 = 0.765 → 0.77), and would also accept the mean
+        // rounded the other way; the exact comparison accepts the build's value and nothing else.
+        const expectedMeanHits = round2(row.totalHits / league.meta.folds);
+        check(row.meanHits === expectedMeanHits, `${where}: meanHits must equal totalHits / folds to two decimals (${expectedMeanHits}), found ${row.meanHits}`);
         check(Array.isArray(row?.currentPick) && row.currentPick.length === 6, `${where}: currentPick must hold 6 numbers`);
         check(new Set(row?.currentPick ?? []).size === 6, `${where}: currentPick has duplicates`);
         check((row?.currentPick ?? []).every(isDraw), `${where}: currentPick must be 1-49`);
